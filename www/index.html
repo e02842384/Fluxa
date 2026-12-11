@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OmniConvert</title>
+<style>
+:root{--bg:#000;--card:#0a0a0a;--line:#222;--tx:#fff;--mu:#888;--r:20px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:100vh}
+.w{max-width:960px;margin:0 auto;padding:24px 16px 60px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.logo{font-weight:800;font-size:22px;letter-spacing:.5px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--mu)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:16px}
+#drop{border:2px dashed #333;border-radius:var(--r);padding:48px 16px;text-align:center;cursor:pointer;transition:.2s}
+#drop:hover,#drop.on{border-color:#fff;background:#0f0f0f}
+#drop h2{margin:0 0 8px;font-size:20px}#drop p{margin:0;color:var(--mu);font-size:14px}
+.btn{background:#fff;color:#000;border:0;border-radius:14px;padding:12px 22px;font-weight:700;font-size:15px;cursor:pointer}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.o{background:transparent;color:#fff;border:1px solid #333}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;margin-top:14px}
+.f{border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center;cursor:pointer;font-weight:700;font-size:14px;text-transform:uppercase;position:relative;background:#050505}
+.f:hover{border-color:#666}.f.sel{background:#fff;color:#000;border-color:#fff}
+.f i{display:block;font-style:normal;font-size:10px;color:var(--mu);margin-top:4px;font-weight:400;text-transform:none}
+.f.sel i{color:#333}.f.na{opacity:.45}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tag{background:#fff;color:#000;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+input[type=search]{width:100%;background:#050505;border:1px solid var(--line);border-radius:14px;padding:12px 16px;color:#fff;font-size:15px;margin-bottom:6px}
+input[type=range]{accent-color:#fff;width:160px}
+.tl{max-height:260px;overflow:auto;display:grid;gap:6px;margin-top:10px}
+.t{border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:13px;display:flex;justify-content:space-between;cursor:pointer}
+.t:hover{border-color:#666}
+.hide{display:none}.mu{color:var(--mu);font-size:13px}
+.bar{height:6px;background:#1a1a1a;border-radius:9px;overflow:hidden;margin-top:12px}.bar b{display:block;height:100%;width:0;background:#fff;transition:.3s}
+</style>
+</head>
+<body>
+<div class="w">
+<header><div class="logo">◼ OmniConvert</div><div class="pill" id="cnt"></div></header>
+
+<div class="card" id="s1">
+ <div id="drop"><h2>اسحب الملف هنا أو اضغط للاختيار</h2><p>الأداة تتعرّف تلقائيًا على نوع الملف وتعرض لك كل الصيغ المتاحة</p></div>
+ <input type="file" id="fi" class="hide">
+</div>
+
+<div class="card hide" id="s2">
+ <div class="row" style="justify-content:space-between">
+  <div><div id="fn" style="font-weight:700"></div><div class="mu" id="fm"></div></div>
+  <div class="row"><span class="tag" id="cat"></span><button class="btn o" id="rs">ملف آخر</button></div>
+ </div>
+ <h3 style="margin:20px 0 0;font-size:16px">حوّل إلى:</h3>
+ <div class="grid" id="fmts"></div>
+ <div class="row" id="qrow" style="margin-top:16px">
+  <span class="mu">الجودة / الضغط</span><input type="range" id="q" min="10" max="100" value="85"><span id="qv" class="mu">85%</span>
+ </div>
+ <div class="row" style="margin-top:18px"><button class="btn" id="go" disabled>تحويل</button><span class="mu" id="msg"></span></div>
+ <div class="bar hide" id="bar"><b id="bb"></b></div>
+</div>
+
+<div class="card hide" id="s3">
+ <div class="row" style="justify-content:space-between">
+  <div><div style="font-weight:700">✓ تم التحويل</div><div class="mu" id="rn"></div></div>
+  <button class="btn" id="dl">تحميل الملف</button>
+ </div>
+</div>
+
+<div class="card">
+ <h3 style="margin:0 0 10px;font-size:16px">دليل الأدوات</h3>
+ <input type="search" id="sr" placeholder="ابحث: مثلاً png to webp ...">
+ <div class="tl" id="tl"></div>
+</div>
+</div>
+
+<script>
+const C={
+ image:{n:'صور',f:'png jpg jpeg webp bmp gif tiff ico svg heic avif tga psd raw cr2 nef dng jfif jp2 pbm pgm ppm pcx dds exr hdr emf wmf eps xpm'},
+ video:{n:'فيديو',f:'mp4 mkv avi mov wmv flv webm m4v mpg mpeg 3gp ogv ts mts m2ts vob asf rm rmvb f4v divx mxf gifv'},
+ audio:{n:'صوت',f:'mp3 wav ogg flac aac m4a wma opus aiff amr ac3 mka mp2 au caf ra wv ape dts 3ga weba'},
+ doc:{n:'مستندات',f:'pdf docx doc odt rtf txt html md epub tex pages wpd xps mht pptx ppt odp xlsx xls ods'},
+ data:{n:'بيانات',f:'json csv tsv xml yaml yml sql ini toml log ndjson xlsx'},
+ ebook:{n:'كتب إلكترونية',f:'epub mobi azw3 fb2 lit pdf djvu cbz cbr txt'},
+ archive:{n:'ملفات مضغوطة',f:'zip rar 7z tar gz bz2 xz tgz iso cab'},
+ font:{n:'خطوط',f:'ttf otf woff woff2 eot svg'},
+ model:{n:'مجسمات 3D',f:'obj stl fbx gltf glb dae ply 3ds off x3d'}
+};
+for(const k in C)C[k].l=C[k].f.split(' ');
+const EXT={};for(const k in C)C[k].l.forEach(e=>{if(!EXT[e]||['image','video','audio'].includes(k))EXT[e]=k});
+EXT.pdf='doc';EXT.xlsx='data';EXT.svg='image';EXT.ts='video';
+const IMGOK=['png','jpg','jpeg','webp'],ALL=[];
+for(const k in C)for(const a of C[k].l)for(const b of C[k].l)if(a!==b)ALL.push([k,a,b]);
+const ready=(k,a,b)=>
+ (k==='image'&&['png','jpg','jpeg','webp','bmp','gif','svg','ico','jfif','avif'].includes(a)&&IMGOK.includes(b))||
+ (k==='audio'&&b==='wav')||
+ (k==='data'&&((a==='json'&&['csv','tsv','yaml','yml','xml'].includes(b))||(['csv','tsv'].includes(a)&&b==='json')))||
+ (k==='doc'&&((a==='md'&&b==='html')||(a==='html'&&b==='txt')||(a==='txt'&&b==='html')||(a==='md'&&b==='txt')));
+const $=i=>document.getElementById(i);
+$('cnt').textContent=ALL.length.toLocaleString('ar-EG')+' أداة';
+let file,cat,ext,to,out;
+
+// guide
+function draw(q=''){q=q.toLowerCase().replace(/\s+to\s+|→|\s+/g,' ').trim();
+ const r=[];for(const t of ALL){if(r.length>=60)break;if(!q||(t[1]+' '+t[2]).includes(q)||t[1].startsWith(q)||t[2]===q)r.push(t)}
+ $('tl').innerHTML=r.map(t=>`<div class="t"><b>${t[1].toUpperCase()} → ${t[2].toUpperCase()}</b><span class="mu">${C[t[0]].n}</span></div>`).join('')}
+$('sr').oninput=e=>draw(e.target.value);draw();
+
+const drop=$('drop');
+drop.onclick=()=>$('fi').click();
+$('fi').onchange=e=>e.target.files[0]&&load(e.target.files[0]);
+['dragover','dragenter'].forEach(v=>drop.addEventListener(v,e=>{e.preventDefault();drop.classList.add('on')}));
+['dragleave','drop'].forEach(v=>drop.addEventListener(v,e=>{e.preventDefault();drop.classList.remove('on')}));
+drop.addEventListener('drop',e=>e.dataTransfer.files[0]&&load(e.dataTransfer.files[0]));
+
+function load(f){
+ file=f;ext=(f.name.split('.').pop()||'').toLowerCase();
+ cat=EXT[ext]||(f.type.startsWith('image')?'image':f.type.startsWith('video')?'video':f.type.startsWith('audio')?'audio':'doc');
+ if(!C[cat].l.includes(ext)&&C[cat].l.length)ext=ext;
+ $('fn').textContent=f.name;$('fm').textContent=(f.size/1024).toFixed(1)+' KB';
+ $('cat').textContent='تم التعرّف: '+C[cat].n;
+ to=null;$('go').disabled=true;$('msg').textContent='';
+ $('fmts').innerHTML=C[cat].l.filter(x=>x!==ext).map(x=>{const ok=ready(cat,ext,x);
+  return `<div class="f ${ok?'':'na'}" data-f="${x}">${x}<i>${ok?'جاهز':'يحتاج محرك'}</i></div>`}).join('');
+ document.querySelectorAll('.f').forEach(el=>el.onclick=()=>{
+  document.querySelectorAll('.f').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');
+  to=el.dataset.f;$('go').disabled=false;
+  $('msg').textContent=ready(cat,ext,to)?'':'هذه الصيغة تحتاج نسخة سطح المكتب (FFmpeg/Pandoc).'});
+ $('qrow').classList.toggle('hide',cat!=='image');
+ $('s1').classList.add('hide');$('s2').classList.remove('hide');$('s3').classList.add('hide');
+}
+$('rs').onclick=()=>{$('s1').classList.remove('hide');$('s2').classList.add('hide');$('s3').classList.add('hide');$('fi').value=''};
+$('q').oninput=e=>$('qv').textContent=e.target.value+'%';
+
+const prog=p=>{$('bar').classList.remove('hide');$('bb').style.width=p+'%'};
+$('go').onclick=async()=>{
+ if(!ready(cat,ext,to)){$('msg').textContent='غير مدعومة في نسخة المتصفح. استخدم نسخة سطح المكتب.';return}
+ $('go').disabled=true;$('msg').textContent='جاري التحويل...';prog(30);
+ try{out=await conv();prog(100);
+  $('rn').textContent=out.name+' — '+(out.blob.size/1024).toFixed(1)+' KB';
+  $('s3').classList.remove('hide');$('msg').textContent=''}
+ catch(e){$('msg').textContent='فشل: '+e.message}
+ $('go').disabled=false;
+};
+$('dl').onclick=async()=>{
+ const cap=window.Capacitor;
+ if(cap&&cap.isNativePlatform&&cap.isNativePlatform()){
+  try{
+   const {Filesystem,Share}=cap.Plugins;
+   const data=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(out.blob)});
+   let res;
+   try{res=await Filesystem.writeFile({path:'OmniConvert/'+out.name,data,directory:'DOCUMENTS',recursive:true});$('msg').textContent='تم الحفظ في Documents/OmniConvert'}
+   catch(e){res=await Filesystem.writeFile({path:out.name,data,directory:'CACHE'})}
+   await Share.share({title:out.name,url:res.uri});
+  }catch(e){$('msg').textContent='تعذر الحفظ: '+e.message}
+  return;
+ }
+ const a=document.createElement('a');a.href=URL.createObjectURL(out.blob);a.download=out.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+
+const base=()=>file.name.replace(/\.[^.]+$/,'');
+async function conv(){
+ const b=base();
+ if(cat==='image'){
+  const bmp=await createImageBitmap(file);
+  const cv=document.createElement('canvas');cv.width=bmp.width;cv.height=bmp.height;
+  const x=cv.getContext('2d');
+  if(to==='jpg'||to==='jpeg'){x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height)}
+  x.drawImage(bmp,0,0);
+  const mime={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp'}[to];
+  const bl=await new Promise(r=>cv.toBlob(r,mime,$('q').value/100));
+  return {blob:bl,name:`${b}.${to}`};
+ }
+ if(cat==='audio'){
+  const ac=new (window.AudioContext||window.webkitAudioContext)();
+  const ab=await ac.decodeAudioData(await file.arrayBuffer());
+  return {blob:wav(ab),name:b+'.wav'};
+ }
+ const t=await file.text();
+ if(cat==='data'){
+  if(ext==='json'){const j=JSON.parse(t),A=Array.isArray(j)?j:[j];
+   if(to==='csv'||to==='tsv'){const d=to==='csv'?',':'\t',h=[...new Set(A.flatMap(o=>Object.keys(o)))];
+    const q=v=>{v=v==null?'':typeof v==='object'?JSON.stringify(v):String(v);return /[",\n\t]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+    return mk([h.join(d),...A.map(o=>h.map(k=>q(o[k])).join(d))].join('\n'),b+'.'+to)}
+   if(to==='xml')return mk('<?xml version="1.0"?>\n<root>\n'+A.map(o=>'  <item>'+Object.entries(o).map(([k,v])=>`<${k}>${esc(v)}</${k}>`).join('')+'</item>').join('\n')+'\n</root>',b+'.xml');
+   return mk(A.map(o=>'- '+Object.entries(o).map(([k,v])=>`${k}: ${JSON.stringify(v)}`).join('\n  ')).join('\n'),b+'.'+to)}
+  const d=ext==='csv'?',':'\t',rows=t.trim().split(/\r?\n/).map(l=>l.split(d).map(c=>c.replace(/^"|"$/g,'')));
+  const h=rows.shift();return mk(JSON.stringify(rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]]))),null,2),b+'.json');
+ }
+ if(ext==='md'&&to==='html'){return mk('<!DOCTYPE html><meta charset=utf-8><body>'+t.replace(/^### (.*)$/gm,'<h3>$1</h3>').replace(/^## (.*)$/gm,'<h2>$1</h2>').replace(/^# (.*)$/gm,'<h1>$1</h1>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n{2,}/g,'<br><br>'),b+'.html')}
+ if(to==='html')return mk('<!DOCTYPE html><meta charset=utf-8><pre>'+esc(t)+'</pre>',b+'.html');
+ if(ext==='html'){const d=new DOMParser().parseFromString(t,'text/html');return mk(d.body.innerText||d.body.textContent,b+'.txt')}
+ return mk(t,b+'.'+to);
+}
+const esc=v=>String(v).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const mk=(s,n)=>({blob:new Blob([s],{type:'text/plain;charset=utf-8'}),name:n});
+function wav(ab){
+ const ch=ab.numberOfChannels,len=ab.length*ch*2,buf=new ArrayBuffer(44+len),v=new DataView(buf);
+ const w=(o,s)=>[...s].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+ w(0,'RIFF');v.setUint32(4,36+len,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,ch,true);
+ v.setUint32(24,ab.sampleRate,true);v.setUint32(28,ab.sampleRate*ch*2,true);v.setUint16(32,ch*2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,len,true);
+ let o=44;const d=[];for(let c=0;c<ch;c++)d.push(ab.getChannelData(c));
+ for(let i=0;i<ab.length;i++)for(let c=0;c<ch;c++){const s=Math.max(-1,Math.min(1,d[c][i]));v.setInt16(o,s<0?s*32768:s*32767,true);o+=2}
+ return new Blob([buf],{type:'audio/wav'});
+}
+</script>
+</body>
+</html>
