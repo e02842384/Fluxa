@@ -24,7 +24,25 @@ jobs:
       - run: sed -i 's/minSdkVersion = [0-9]*/minSdkVersion = 29/' android/variables.gradle && grep minSdk android/variables.gradle
       - run: sed -i 's/<application/<application android:largeHeap="true"/' android/app/src/main/AndroidManifest.xml
       - run: npx cap sync android
-      - run: chmod +x android/gradlew && cd android && ./gradlew assembleDebug
+      - name: Build APK
+        shell: bash
+        run: |
+          chmod +x android/gradlew
+          cd android
+          ./gradlew assembleDebug --stacktrace 2>&1 | tee ../build.log
+      - name: Publish build log on failure
+        if: failure()
+        shell: bash
+        run: |
+          cp build.log /tmp/build.log || echo "no log" > /tmp/build.log
+          git config user.name bot && git config user.email bot@users.noreply.github.com
+          git checkout --orphan buildlog
+          git rm -rf --cached . > /dev/null 2>&1 || true
+          grep -nE "error:|FAILED|What went wrong|Execution failed|cannot find symbol|not found|Could not" /tmp/build.log | head -60 > errors.txt || true
+          tail -120 /tmp/build.log >> errors.txt
+          git add -f errors.txt
+          git commit -qm "build log"
+          git push -f origin buildlog
       - run: cp android/app/build/outputs/apk/debug/app-debug.apk Fluxa.apk
       - uses: actions/upload-artifact@v4
         with:
