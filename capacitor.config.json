@@ -1,7 +1,11 @@
 {
-  "appId": "com.omniconvert.app",
-  "appName": "OmniConvert",
+  "appId": "com.fluxa.app",
+  "appName": "Fluxa",
   "webDir": "www",
   "backgroundColor": "#000000",
-  "plugins": {"CapacitorHttp": {"enabled": true}}
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
 }

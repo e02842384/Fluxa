@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>OmniConvert</title>
+<title>Fluxa</title>
 <style>
 :root{--line:#222;--mu:#888;--r:20px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -37,12 +37,16 @@ textarea{min-height:110px;resize:vertical}select{width:auto;flex:1;min-width:0}i
 .sheet{position:fixed;inset:0;background:#000b;z-index:20;display:flex;align-items:flex-end}
 .sh{background:#0a0a0a;border:1px solid var(--line);border-radius:24px 24px 0 0;width:100%;max-height:82vh;padding:16px 16px calc(env(safe-area-inset-bottom,0px) + 16px);display:flex;flex-direction:column}
 #pl{overflow:auto;margin-top:6px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.tb{border:1px solid var(--line);background:#050505;color:#fff;border-radius:14px;padding:13px 10px;text-align:start;font-size:13px;font-weight:700}
+.chp{flex:none;border:1px solid var(--line);background:#050505;color:#aaa;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700}
+.chp.on{background:#fff;color:#000;border-color:#fff}
 .hide{display:none!important}
 </style>
 </head>
 <body>
 <div class="w">
-<div class="logo">◼ OmniConvert</div>
+<div class="logo row" style="gap:10px"><svg width="30" height="30" viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="230" fill="#fff"/><g fill="#000"><rect x="300" y="250" width="110" height="524" rx="55"/><rect x="300" y="250" width="430" height="110" rx="55"/><rect x="300" y="445" width="340" height="110" rx="55"/><circle cx="710" cy="719" r="55"/></g></svg>Fluxa</div>
 <div class="tabs"><button data-t="cv" class="on">تحويل</button><button data-t="tr">ترجمة</button><button data-t="md">النماذج</button><button data-t="tl">أدوات</button><button data-t="hs">السجل</button></div>
 
 <div id="cv">
@@ -53,8 +57,10 @@ textarea{min-height:110px;resize:vertical}select{width:auto;flex:1;min-width:0}i
   <div id="opts" class="hide">
    <div class="row" id="qrow" style="margin-top:14px"><span class="mu">الجودة / الضغط</span><input type="range" id="q" min="10" max="100" value="80"><span id="qv" class="mu">80%</span></div>
    <div class="row hide" id="oi" style="margin-top:12px"><select id="rz"><option value="1">الحجم الأصلي</option><option value=".75">75%</option><option value=".5">50%</option><option value=".25">25%</option></select><select id="rt"><option value="0">بدون تدوير</option><option value="90">تدوير 90°</option><option value="180">180°</option><option value="270">270°</option></select></div>
+   <div class="row hide" id="oi2" style="margin-top:10px"><select id="fl"><option value="0">بدون قلب</option><option value="h">قلب أفقي</option><option value="v">قلب رأسي</option></select><label class="row"><input type="checkbox" id="gs"><span>أبيض وأسود</span></label></div>
    <label class="row hide" id="mgw" style="margin-top:12px"><input type="checkbox" id="mg" checked><span>دمج كل الصور في ملف PDF واحد</span></label>
    <div class="row hide" id="ov" style="margin-top:12px"><select id="rs2"><option value="0">الدقة الأصلية</option><option value="720">720p</option><option value="480">480p</option><option value="360">360p</option></select><label class="row"><input type="checkbox" id="mu"><span>كتم الصوت</span></label></div>
+   <div class="row hide" id="oa" style="margin-top:12px"><select id="sp"><option value="1">السرعة العادية</option><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><select id="vo"><option value="1">الصوت 100%</option><option value="0.5">50%</option><option value="1.5">150%</option><option value="2">200%</option></select></div>
    <div class="row hide" id="ot" style="margin-top:12px"><span class="mu">قص (بالثواني)</span><input type="number" id="t1" min="0" placeholder="من"><input type="number" id="t2" min="0" placeholder="إلى"></div>
   </div>
   <div class="row" style="margin-top:16px"><button class="btn" id="go" disabled>تحويل</button><span class="mu" id="msg"></span></div>
@@ -78,31 +84,19 @@ textarea{min-height:110px;resize:vertical}select{width:auto;flex:1;min-width:0}i
 <div id="md" class="hide"><div class="card"><div class="mu" id="mi" style="margin-bottom:10px"></div><input type="search" id="ms" placeholder="ابحث عن لغة..."><div id="ml"></div></div></div>
 
 <div id="tl" class="hide">
- <div class="card"><b>أدوات النص</b>
-  <textarea id="ux" dir="auto" placeholder="الصق النص هنا" style="margin-top:10px"></textarea>
-  <div class="row" style="margin-top:10px"><button class="btn o s" data-u="b64e">Base64 ترميز</button><button class="btn o s" data-u="b64d">فك Base64</button><button class="btn o s" data-u="jf">تنسيق JSON</button><button class="btn o s" data-u="jm">تصغير JSON</button><button class="btn o s" data-u="up">أحرف كبيرة</button><button class="btn o s" data-u="lo">أحرف صغيرة</button><button class="btn o s" data-u="cn">عدّاد</button><button class="btn o s" data-u="cp">نسخ</button></div>
-  <div class="mu" id="um" style="margin-top:8px"></div></div>
- <div class="card"><b>مولّد QR</b>
-  <input type="text" id="qt" dir="auto" placeholder="نص أو رابط" style="margin-top:10px">
-  <div class="row" style="margin-top:10px"><button class="btn s" id="qg">إنشاء</button><button class="btn o s hide" id="qs">حفظ PNG</button></div>
-  <canvas id="qc" class="hide" style="margin-top:12px;max-width:100%;border-radius:14px"></canvas></div>
- <div class="card"><b>مولّد كلمات المرور</b>
-  <div class="row" style="margin-top:10px"><input type="range" id="pw" min="8" max="40" value="16"><span class="mu" id="pwv">16</span><button class="btn s" id="pg">توليد</button></div>
-  <div class="out" id="po" dir="ltr" style="min-height:40px"></div></div>
- <div class="card"><b>قفل التطبيق (PIN)</b>
-  <div class="row" style="margin-top:10px"><input type="password" id="pin" inputmode="numeric" placeholder="رمز من 4 أرقام فأكثر" style="flex:1"><button class="btn s" id="ps">تفعيل</button><button class="btn o s" id="pr">إلغاء</button></div>
-  <div class="mu" id="pm" style="margin-top:8px"></div></div>
+ <div class="card" id="tlist"><input type="search" id="tq" placeholder="ابحث في الأدوات..."><div id="tcats" style="display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:4px"></div><div class="mu" id="tcnt" style="margin-top:8px"></div><div class="grid2" id="tgrid"></div></div>
+ <div class="card hide" id="tpan"><div class="row sp"><b id="tpt"></b><button class="btn o s" id="tbk">رجوع</button></div><div id="tbody" style="margin-top:12px"></div></div>
 </div>
 
 <div id="hs" class="hide"><div class="card"><div class="seg" id="hseg"><button data-h="c" class="on">تحويلات</button><button data-h="t">ترجمات</button><button data-h="f">⭐ المفضلة</button></div><div id="hl"></div><button class="btn o s" id="hc" style="margin-top:12px">مسح السجل</button></div></div>
 </div>
 
 <div class="sheet hide" id="pk"><div class="sh"><input type="search" id="pq" placeholder="ابحث عن لغة بالعربي أو الإنجليزي..."><div id="pl"></div></div></div>
-<div class="sheet hide" id="lk" style="align-items:center;justify-content:center"><div class="card" style="width:86%;max-width:360px;margin:0"><b>التطبيق مقفل</b><input type="password" id="li" inputmode="numeric" placeholder="أدخل الرمز" style="margin:12px 0"><button class="btn" id="lo" style="width:100%">فتح</button><div class="mu" id="lm" style="margin-top:8px"></div></div></div>
 
 <script src="lib/ffmpeg.js"></script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
+<script src="tools.js"></script>
 <script>
 const $=i=>document.getElementById(i);
 const NAT=()=>!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
@@ -126,11 +120,11 @@ async function saveFiles(list){
  if(NAT()){
   const {Filesystem,Share}=Capacitor.Plugins,uris=[];let doc=true;
   for(const o of list){const data=await b64(o.blob);let r;
-   try{r=await Filesystem.writeFile({path:'OmniConvert/'+o.name,data,directory:'DOCUMENTS',recursive:true})}
+   try{r=await Filesystem.writeFile({path:'Fluxa/'+o.name,data,directory:'DOCUMENTS',recursive:true})}
    catch(e){doc=false;r=await Filesystem.writeFile({path:o.name,data,directory:'CACHE'})}
    uris.push(r.uri)}
   try{await Share.share({title:list[0].name,files:uris})}catch(e){}
-  return doc?'تم الحفظ في: Documents/OmniConvert':'جاهز للمشاركة';
+  return doc?'تم الحفظ في: Documents/Fluxa':'جاهز للمشاركة';
  }
  for(const o of list){const a=document.createElement('a');a.href=URL.createObjectURL(o.blob);a.download=o.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
  return 'تم التنزيل';
@@ -153,7 +147,7 @@ const chip=x=>`<div class="f" data-f="${x}">${x}</div>`;
 function showOpts(){
  const c=cat,v=c==='video',a=c==='audio',i=c==='image';
  $('opts').classList.toggle('hide',!(i||v||a)||!to);
- $('oi').classList.toggle('hide',!i);$('ov').classList.toggle('hide',!(v&&!VAUD.includes(to)));$('ot').classList.toggle('hide',!(v||a));
+ $('oi').classList.toggle('hide',!i);$('oi2').classList.toggle('hide',!i);$('oa').classList.toggle('hide',!(v||a));$('ov').classList.toggle('hide',!(v&&!VAUD.includes(to)));$('ot').classList.toggle('hide',!(v||a));
  $('mgw').classList.toggle('hide',!(i&&to==='pdf'&&files.length>1));
 }
 function load(list){
@@ -223,7 +217,7 @@ async function canvasOf(f,e){
  const bm=await bitmap(f,e),sc=+$('rz').value,rot=+$('rt').value,w=Math.max(1,Math.round((bm.width||bm.naturalWidth)*sc)),h=Math.max(1,Math.round((bm.height||bm.naturalHeight)*sc));
  const cv=document.createElement('canvas'),sw=rot===90||rot===270;cv.width=sw?h:w;cv.height=sw?w:h;const x=cv.getContext('2d');
  if(to==='jpg'||to==='pdf'){x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height)}
- x.translate(cv.width/2,cv.height/2);x.rotate(rot*Math.PI/180);x.drawImage(bm,-w/2,-h/2,w,h);return cv;
+ x.translate(cv.width/2,cv.height/2);x.rotate(rot*Math.PI/180);x.scale($('fl').value==='h'?-1:1,$('fl').value==='v'?-1:1);if($('gs').checked)x.filter='grayscale(1)';x.drawImage(bm,-w/2,-h/2,w,h);return cv;
 }
 async function conv(f,e){
  const b=base(f),qv=+$('q').value,crf=String(Math.round(36-(qv-10)*18/90)),ab=Math.round(64+(qv-10)*256/90)+'k';
@@ -241,7 +235,10 @@ async function conv(f,e){
   const A={mp3:['-vn','-c:a','libmp3lame','-b:a',ab],wav:['-vn'],ogg:['-vn','-c:a','libvorbis','-b:a',ab],flac:['-vn','-c:a','flac'],aac:['-vn','-c:a','aac','-b:a',ab],m4a:['-vn','-c:a','aac','-b:a',ab],opus:['-vn','-c:a','libopus','-b:a',ab],aiff:['-vn'],wma:['-vn','-c:a','wmav2','-b:a',ab],ac3:['-vn','-c:a','ac3','-b:a','192k'],mp2:['-vn','-c:a','mp2'],au:['-vn'],mka:['-vn','-c:a','libvorbis']};
   const t1=+$('t1').value||0,t2=+$('t2').value||0,pre=t1?['-ss',String(t1)]:[],dur=t2>t1?['-t',String(t2-t1)]:[];
   let args=[...(A[to]||V[to]||[])];
-  if(cat==='video'&&!A[to]){const rs=$('rs2').value;if(rs!=='0'&&to!=='gif')args.push('-vf','scale=-2:'+rs);if($('mu').checked)args.push('-an')}
+  const sp=+$('sp').value,vo=+$('vo').value,vid=cat==='video'&&!A[to],af=[],vf=[];
+  if(to!=='gif'){if(vid){const rs=$('rs2').value;if(rs!=='0')vf.push('scale=-2:'+rs);if(sp!==1)vf.push('setpts=PTS/'+sp)}if(sp!==1)af.push('atempo='+sp);if(vo!==1)af.push('volume='+vo)}
+  if(vf.length)args.push('-vf',vf.join(','));
+  if(vid&&$('mu').checked)args.push('-an');else if(af.length)args.push('-af',af.join(','));
   return mkb(await runFF(f,'in.'+e,[...args,...dur],'o.'+to,null,pre),`${b}.${to}`,to);
  }
  const t=await f.text();
@@ -343,35 +340,79 @@ async function drawM(){
 }
 
 /* ===== TOOLS ===== */
-const u8=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s))),d8=s=>new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)));
-document.querySelectorAll('[data-u]').forEach(b=>b.onclick=async()=>{
- const x=$('ux'),t=x.value,k=b.dataset.u;$('um').textContent='';
- try{
-  if(k==='b64e')x.value=u8(t);else if(k==='b64d')x.value=d8(t.trim());
-  else if(k==='jf')x.value=JSON.stringify(JSON.parse(t),null,2);else if(k==='jm')x.value=JSON.stringify(JSON.parse(t));
-  else if(k==='up')x.value=t.toUpperCase();else if(k==='lo')x.value=t.toLowerCase();
-  else if(k==='cn')$('um').textContent=`${t.length} حرف — ${(t.trim().match(/\S+/g)||[]).length} كلمة — ${t?t.split(/\n/).length:0} سطر`;
-  else if(k==='cp'){await navigator.clipboard.writeText(t);$('um').textContent='تم النسخ'}
- }catch(e){$('um').textContent='خطأ: النص غير صالح لهذه العملية'}
-});
-let qBlob;
-$('qg').onclick=()=>{
- const t=$('qt').value;if(!t)return;
- try{qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];const q=qrcode(0,'M');q.addData(t);q.make();
-  const n=q.getModuleCount(),s=8,m=4,c=$('qc');c.width=c.height=(n+2*m)*s;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';
-  for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect((k+m)*s,(r+m)*s,s,s);
-  c.classList.remove('hide');$('qs').classList.remove('hide');
- }catch(e){alert('النص طويل جدًا لرمز QR')}
-};
-$('qs').onclick=async()=>{const b=await new Promise(r=>$('qc').toBlob(r,'image/png'));await saveFiles([{blob:b,name:'qr.png'}])};
-$('pw').oninput=e=>$('pwv').textContent=e.target.value;
-$('pg').onclick=()=>{const s='abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789!@#$%^&*-_?',n=+$('pw').value,a=new Uint32Array(n);crypto.getRandomValues(a);$('po').textContent=[...a].map(v=>s[v%s.length]).join('')};
-$('po').onclick=async()=>{try{await navigator.clipboard.writeText($('po').textContent)}catch(e){}};
-const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('oc'+s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
-$('ps').onclick=async()=>{const p=$('pin').value;if(p.length<4){$('pm').textContent='الرمز 4 أرقام على الأقل';return}LS.s('oc_pin',await sha(p));$('pin').value='';$('pm').textContent='تم تفعيل القفل'};
-$('pr').onclick=()=>{localStorage.removeItem('oc_pin');$('pm').textContent='تم إلغاء القفل'};
-$('lo').onclick=async()=>{if(await sha($('li').value)===LS.g('oc_pin','')){$('lk').classList.add('hide');$('li').value=''}else $('lm').textContent='رمز خاطئ'};
-if(LS.g('oc_pin',''))$('lk').classList.remove('hide');
+let tc='الكل';
+const CATS=['الكل',...new Set(T.map(t=>t.c))];
+function drawT(){
+ $('tcats').innerHTML=CATS.map(c=>`<button class="chp ${c===tc?'on':''}" data-c="${c}">${c}</button>`).join('');
+ $('tcats').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{tc=b.dataset.c;drawT()});
+ const q=$('tq').value.trim().toLowerCase(),L=T.map((t,i)=>({t,i})).filter(x=>(tc==='الكل'||x.t.c===tc)&&(!q||x.t.n.toLowerCase().includes(q)||x.t.c.includes(q)));
+ $('tcnt').textContent=`${L.length} من ${T.length} أداة`;
+ $('tgrid').innerHTML=L.map(x=>`<button class="tb" data-i="${x.i}">${x.t.n}<div class="mu" style="font-weight:400;margin-top:3px">${x.t.c}</div></button>`).join('');
+ $('tgrid').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>openT(+b.dataset.i));
+}
+$('tq').oninput=drawT;drawT();
+$('tbk').onclick=()=>{$('tpan').classList.add('hide');$('tlist').classList.remove('hide')};
+const cpTxt=async t=>{try{await navigator.clipboard.writeText(t);return 'تم النسخ'}catch(e){return 'تعذر النسخ'}};
+function openT(i){
+ const t=T[i];$('tpt').textContent=t.n;$('tlist').classList.add('hide');$('tpan').classList.remove('hide');const B=$('tbody');
+ if(typeof t.f==='function')return tx(t,B);
+ if(t.f.startsWith('unit:'))return unitUI(t.f.slice(5),B);
+ if(t.f==='qr')return qrUI(B);
+ return fileUI(t.f.slice(5),B);
+}
+function tx(t,B){
+ B.innerHTML=(t.pa!==false?`<textarea id="ta" dir="auto" placeholder="${t.pa}"></textarea>`:'')+(t.pb?`<input type="text" id="tb" dir="auto" placeholder="${t.pb}" style="margin-top:8px">`:'')+`<div class="row" style="margin-top:10px"><button class="btn s" id="tr1">${t.pa===false?'توليد':'تنفيذ'}</button>${t.ea!==undefined&&t.pa!==false?'<button class="btn o s" id="tex">مثال</button>':''}</div><div id="tsw" class="hide" style="height:40px;border-radius:12px;margin-top:10px;border:1px solid #333"></div><div class="out" id="tout" dir="auto"></div><div class="row"><button class="btn o s" id="tcp">نسخ</button><button class="btn o s" id="tus">نقل للمدخل</button></div><div class="mu" id="tmm"></div>`;
+ const ta=$('ta'),tb=$('tb'),o=$('tout');
+ const run=async()=>{try{const r=await t.f(ta?ta.value:'',tb?tb.value:'');o.textContent=r;const m=/#[0-9a-f]{6}/i.exec(r);$('tsw').classList.toggle('hide',!(m&&t.c==='ألوان'));if(m)$('tsw').style.background=m[0]}catch(e){o.textContent='تأكد من صيغة المدخلات — اضغط "مثال" لترى الشكل المطلوب'}};
+ $('tr1').onclick=run;if(ta)ta.oninput=run;if(tb)tb.oninput=run;
+ if($('tex'))$('tex').onclick=()=>{ta.value=t.ea;if(tb)tb.value=t.eb||'';run()};
+ $('tcp').onclick=async()=>{$('tmm').textContent=await cpTxt(o.textContent)};
+ $('tus').onclick=()=>{if(ta){ta.value=o.textContent;run()}};
+ if(t.pa===false)run();
+}
+function unitUI(cat,B){
+ const U=Object.keys(UN[cat]);
+ B.innerHTML=`<div class="row"><input type="number" id="uv" value="1" step="any" style="flex:1;width:auto"><select id="uf">${U.map(u=>`<option>${u}</option>`).join('')}</select></div><div class="out" id="tout"></div>`;
+ const run=()=>{const v=parseFloat($('uv').value);if(isNaN(v)){$('tout').textContent='';return}const f=$('uf').value;$('tout').textContent=U.filter(u=>u!==f).map(u=>`${fx(+unitConv(cat,v,f,u).toPrecision(8),8)}  ${u}`).join('\n')};
+ $('uv').oninput=run;$('uf').onchange=run;run();
+}
+function qrUI(B){
+ B.innerHTML='<input type="text" id="qt" dir="auto" placeholder="نص أو رابط"><div class="row" style="margin-top:10px"><button class="btn s" id="qg">إنشاء</button><button class="btn o s hide" id="qs">حفظ PNG</button></div><canvas id="qc" class="hide" style="margin-top:12px;max-width:100%;border-radius:14px"></canvas><div class="mu" id="tmm"></div>';
+ $('qg').onclick=()=>{const t=$('qt').value;if(!t)return;
+  try{qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];const q=qrcode(0,'M');q.addData(t);q.make();
+   const n=q.getModuleCount(),s=8,m=4,c=$('qc');c.width=c.height=(n+2*m)*s;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';
+   for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect((k+m)*s,(r+m)*s,s,s);
+   c.classList.remove('hide');$('qs').classList.remove('hide');
+  }catch(e){$('tmm').textContent='النص طويل جدًا لرمز QR'}};
+ $('qs').onclick=async()=>{const b=await new Promise(r=>$('qc').toBlob(r,'image/png'));$('tmm').textContent=await saveFiles([{blob:b,name:'qr.png'}])};
+}
+function fileUI(k,B){
+ B.innerHTML=`<input type="file" id="tfl" ${['info','exif','kb'].includes(k)?'accept="image/*"':''} class="hide"><div class="row"><button class="btn s" id="tpk">اختر ملفًا</button><span class="mu" id="tfn"></span></div>${k==='kb'?'<input type="number" id="tkb" placeholder="الحجم المطلوب بالكيلوبايت" style="margin-top:10px;width:100%">':''}<div class="row" style="margin-top:10px"><button class="btn s" id="tr1" disabled>تنفيذ</button><button class="btn o s hide" id="tcp">نسخ</button></div><div class="out" id="tout" style="word-break:break-all;max-height:260px;overflow:auto"></div><div class="mu" id="tmm"></div>`;
+ let full='';const o=$('tout');
+ $('tpk').onclick=()=>$('tfl').click();
+ $('tfl').onchange=e=>{const f=e.target.files[0];if(f){$('tfn').textContent=f.name;$('tr1').disabled=false}};
+ $('tcp').onclick=async()=>{$('tmm').textContent=await cpTxt(full)};
+ $('tr1').onclick=async()=>{
+  const f=$('tfl').files[0];if(!f)return;o.textContent='جاري المعالجة...';$('tmm').textContent='';
+  try{
+   if(k==='hash'){const d=await f.arrayBuffer(),h=async a=>[...new Uint8Array(await crypto.subtle.digest(a,d))].map(b=>b.toString(16).padStart(2,'0')).join('');full=`الحجم: ${mb(f.size)}\nSHA-1: ${await h('SHA-1')}\nSHA-256: ${await h('SHA-256')}\nSHA-512: ${await h('SHA-512')}`;o.textContent=full}
+   else if(k==='b64'){full=await new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result);x.readAsDataURL(f)});o.textContent=full.length>20000?full.slice(0,20000)+'\n... (مقطوع للعرض، زر النسخ ينسخ الكل)':full}
+   else if(k==='info'){const b=await createImageBitmap(f),g=(x,y)=>y?g(y,x%y):x,d=g(b.width,b.height);full=`الأبعاد: ${b.width} × ${b.height}\nالنسبة: ${b.width/d}:${b.height/d}\nالميجابكسل: ${(b.width*b.height/1e6).toFixed(2)}\nالنوع: ${f.type||'-'}\nالحجم: ${mb(f.size)}`;o.textContent=full}
+   else{
+    const b=await createImageBitmap(f),mime=f.type==='image/png'?'image/png':f.type==='image/webp'?'image/webp':'image/jpeg',ex=mime.split('/')[1].replace('jpeg','jpg');
+    const draw=sc=>{const c=document.createElement('canvas');c.width=Math.round(b.width*sc);c.height=Math.round(b.height*sc);const x=c.getContext('2d');if(mime==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(b,0,0,c.width,c.height);return c};
+    const enc=(c,q)=>new Promise(r=>c.toBlob(r,mime,q));let blob,nm=f.name.replace(/\.[^.]+$/,'');
+    if(k==='exif'){blob=await enc(draw(1),.95);nm+='_clean.'+ex}
+    else{const T0=(+$('tkb').value||0)*1024;if(!T0)throw new Error('أدخل الحجم المطلوب');let sc=1,mt=mime==='image/png'?'image/jpeg':mime;
+     const e2=(c,q)=>new Promise(r=>c.toBlob(r,mt,q));
+     for(let i=0;i<8;i++){const c=draw(sc);if(mt==='image/jpeg'){const cx=c.getContext('2d');}let lo=.05,hi=.95,best=await e2(c,lo);if(best.size<=T0){for(let j=0;j<7;j++){const m=(lo+hi)/2,bb=await e2(c,m);if(bb.size<=T0){best=bb;lo=m}else hi=m}blob=best;break}sc*=.8}
+     if(!blob)throw new Error('تعذر الوصول لهذا الحجم');nm+='_'+Math.round(blob.size/1024)+'KB.'+(mt==='image/jpeg'?'jpg':'webp')}
+    full=`تم إنشاء ${nm} — ${mb(blob.size)} (الأصلي ${mb(f.size)})`;o.textContent=full;$('tmm').textContent=await saveFiles([{blob,name:nm}]);
+   }
+   $('tcp').classList.toggle('hide',!['hash','b64','info'].includes(k));
+  }catch(e){o.textContent='فشل: '+(e.message||e)}
+ };
+}
 
 /* ===== HISTORY ===== */
 let hv='c';
