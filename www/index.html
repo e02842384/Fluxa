@@ -8,285 +8,383 @@
 :root{--line:#222;--mu:#888;--r:20px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#000;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:100vh}
-.w{max-width:820px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 18px) 14px 60px}
-.logo{font-weight:800;font-size:22px;margin-bottom:14px}
-.tabs{display:flex;gap:6px;border:1px solid var(--line);border-radius:999px;padding:5px;margin-bottom:16px;background:#050505}
-.tabs button{flex:1;border:0;background:transparent;color:var(--mu);padding:11px 0;border-radius:999px;font-weight:700;font-size:15px;cursor:pointer}
+.w{max-width:820px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 16px) 12px 60px}
+.logo{font-weight:800;font-size:22px;margin-bottom:12px}
+.tabs{display:flex;gap:3px;border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:14px;background:#050505}
+.tabs button{flex:1;border:0;background:transparent;color:var(--mu);padding:10px 0;border-radius:999px;font-weight:700;font-size:13px}
 .tabs button.on{background:#fff;color:#000}
-.card{background:#0a0a0a;border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:14px}
-#drop{border:2px dashed #333;border-radius:var(--r);padding:44px 14px;text-align:center;cursor:pointer}
-#drop:active{border-color:#fff}#drop h2{margin:0 0 8px;font-size:19px}#drop p{margin:0;color:var(--mu);font-size:14px}
-.btn{background:#fff;color:#000;border:0;border-radius:14px;padding:12px 22px;font-weight:700;font-size:15px;cursor:pointer}
-.btn:disabled{opacity:.35}.btn.o{background:transparent;color:#fff;border:1px solid #333}.btn.s{padding:8px 14px;font-size:13px;border-radius:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:9px;margin-top:10px}
-.f{border:1px solid var(--line);border-radius:14px;padding:13px 4px;text-align:center;cursor:pointer;font-weight:700;font-size:14px;text-transform:uppercase;background:#050505}
+.card{background:#0a0a0a;border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+#drop{border:2px dashed #333;border-radius:var(--r);padding:42px 14px;text-align:center}
+#drop h2{margin:0 0 8px;font-size:19px}#drop p{margin:0;color:var(--mu);font-size:14px}
+.btn{background:#fff;color:#000;border:0;border-radius:14px;padding:12px 20px;font-weight:700;font-size:15px}
+.btn:disabled{opacity:.35}.btn.o{background:transparent;color:#fff;border:1px solid #333}.btn.s{padding:8px 13px;font-size:13px;border-radius:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px;margin-top:10px}
+.f{border:1px solid var(--line);border-radius:14px;padding:12px 4px;text-align:center;font-weight:700;font-size:14px;text-transform:uppercase;background:#050505}
 .f.sel{background:#fff;color:#000;border-color:#fff}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
 .tag{background:#fff;color:#000;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
-h3{margin:18px 0 0;font-size:15px}.mu{color:var(--mu);font-size:13px}
-input[type=range]{accent-color:#fff;width:150px}
-input[type=search],select,textarea{width:100%;background:#050505;border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:#fff;font-size:15px;font-family:inherit}
-textarea{min-height:130px;resize:vertical}select{width:auto;flex:1;min-width:0}
+h3{margin:16px 0 0;font-size:15px}.mu{color:var(--mu);font-size:13px}
+input[type=range]{accent-color:#fff;width:140px}input[type=checkbox]{accent-color:#fff;width:18px;height:18px}
+input[type=search],input[type=text],input[type=password],input[type=number],select,textarea{width:100%;background:#050505;border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:#fff;font-size:15px;font-family:inherit}
+textarea{min-height:110px;resize:vertical}select{width:auto;flex:1;min-width:0}input[type=number]{width:90px}
 .bar{height:6px;background:#1a1a1a;border-radius:9px;overflow:hidden;margin-top:12px}.bar b{display:block;height:100%;width:0;background:#fff;transition:.2s}
 .seg{display:flex;gap:6px;margin-bottom:12px}.seg button{flex:1;border:1px solid var(--line);background:#050505;color:#aaa;border-radius:12px;padding:9px 0;font-size:13px;font-weight:700}
 .seg button.on{background:#fff;color:#000;border-color:#fff}
 .m{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-top:8px;gap:8px}
-.ok{color:#fff;font-size:12px;border:1px solid #fff;border-radius:99px;padding:2px 9px}
-.out{border:1px solid var(--line);border-radius:14px;padding:14px;min-height:80px;margin-top:10px;white-space:pre-wrap;background:#050505}
-.hide{display:none}
+.ok{font-size:12px;border:1px solid #fff;border-radius:99px;padding:2px 9px}
+.out{border:1px solid var(--line);border-radius:14px;padding:14px;min-height:70px;margin-top:10px;white-space:pre-wrap;background:#050505;word-break:break-word}
+.lb{flex:1;text-align:start;background:#050505;border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:#fff;font-size:15px;font-weight:700}
+.sheet{position:fixed;inset:0;background:#000b;z-index:20;display:flex;align-items:flex-end}
+.sh{background:#0a0a0a;border:1px solid var(--line);border-radius:24px 24px 0 0;width:100%;max-height:82vh;padding:16px 16px calc(env(safe-area-inset-bottom,0px) + 16px);display:flex;flex-direction:column}
+#pl{overflow:auto;margin-top:6px}
+.hide{display:none!important}
 </style>
 </head>
 <body>
 <div class="w">
 <div class="logo">◼ OmniConvert</div>
-<div class="tabs"><button data-t="cv" class="on">تحويل</button><button data-t="tr">ترجمة</button><button data-t="md">النماذج</button></div>
+<div class="tabs"><button data-t="cv" class="on">تحويل</button><button data-t="tr">ترجمة</button><button data-t="md">النماذج</button><button data-t="tl">أدوات</button><button data-t="hs">السجل</button></div>
 
 <div id="cv">
- <div class="card" id="s1"><div id="drop"><h2>اضغط لاختيار ملف</h2><p>يتعرّف التطبيق على نوع الملف تلقائيًا ويعرض الصيغ المتاحة. يعمل بدون إنترنت.</p></div><input type="file" id="fi" class="hide"></div>
+ <div class="card" id="s1"><div id="drop"><h2>اضغط لاختيار ملف أو أكثر</h2><p>تحويل جماعي، ويعمل بدون إنترنت. يتعرّف على نوع الملف تلقائيًا.</p></div><input type="file" id="fi" class="hide" multiple></div>
  <div class="card hide" id="s2">
-  <div class="row sp"><div><div id="fn" style="font-weight:700;word-break:break-all"></div><div class="mu" id="fm"></div></div><div class="row"><span class="tag" id="cat"></span><button class="btn o s" id="rs">ملف آخر</button></div></div>
+  <div class="row sp"><div><div id="fn" style="font-weight:700;word-break:break-all"></div><div class="mu" id="fm"></div></div><div class="row"><span class="tag" id="cat"></span><button class="btn o s" id="rs">ملفات أخرى</button></div></div>
   <div id="fmts"></div>
-  <div class="row" id="qrow" style="margin-top:16px"><span class="mu">الجودة / الضغط</span><input type="range" id="q" min="10" max="100" value="80"><span id="qv" class="mu">80%</span></div>
+  <div id="opts" class="hide">
+   <div class="row" id="qrow" style="margin-top:14px"><span class="mu">الجودة / الضغط</span><input type="range" id="q" min="10" max="100" value="80"><span id="qv" class="mu">80%</span></div>
+   <div class="row hide" id="oi" style="margin-top:12px"><select id="rz"><option value="1">الحجم الأصلي</option><option value=".75">75%</option><option value=".5">50%</option><option value=".25">25%</option></select><select id="rt"><option value="0">بدون تدوير</option><option value="90">تدوير 90°</option><option value="180">180°</option><option value="270">270°</option></select></div>
+   <label class="row hide" id="mgw" style="margin-top:12px"><input type="checkbox" id="mg" checked><span>دمج كل الصور في ملف PDF واحد</span></label>
+   <div class="row hide" id="ov" style="margin-top:12px"><select id="rs2"><option value="0">الدقة الأصلية</option><option value="720">720p</option><option value="480">480p</option><option value="360">360p</option></select><label class="row"><input type="checkbox" id="mu"><span>كتم الصوت</span></label></div>
+   <div class="row hide" id="ot" style="margin-top:12px"><span class="mu">قص (بالثواني)</span><input type="number" id="t1" min="0" placeholder="من"><input type="number" id="t2" min="0" placeholder="إلى"></div>
+  </div>
   <div class="row" style="margin-top:16px"><button class="btn" id="go" disabled>تحويل</button><span class="mu" id="msg"></span></div>
   <div class="bar hide" id="bar"><b id="bb"></b></div>
  </div>
- <div class="card hide" id="s3"><div class="row sp"><div><div style="font-weight:700">✓ تم التحويل</div><div class="mu" id="rn" style="word-break:break-all"></div></div><button class="btn" id="dl">حفظ / مشاركة</button></div><div class="mu" id="dm" style="margin-top:8px"></div></div>
+ <div class="card hide" id="s3"><div class="row sp"><b>✓ تم التحويل</b><button class="btn s hide" id="sa">حفظ الكل</button></div><div id="rl"></div><div class="mu" id="dm" style="margin-top:8px"></div></div>
 </div>
 
 <div id="tr" class="hide">
  <div class="card">
   <div class="seg" id="mode"><button data-m="auto" class="on">تلقائي</button><button data-m="on">أونلاين</button><button data-m="off">أوفلاين</button></div>
-  <div class="row"><select id="sl"></select><button class="btn o s" id="sw">⇄</button><select id="tl"></select></div>
+  <div class="row"><button class="lb" id="sl"></button><button class="btn o s" id="sw">⇄</button><button class="lb" id="tgl"></button></div>
   <textarea id="tx" dir="auto" placeholder="اكتب النص هنا..." style="margin-top:12px"></textarea>
-  <div class="row" style="margin-top:12px"><button class="btn" id="tgo">ترجمة</button><button class="btn o" id="cp">نسخ</button><span class="mu" id="tm"></span></div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="tgo">ترجمة</button><button class="btn o" id="ff">ملف TXT/SRT</button><span class="mu" id="tm"></span></div>
   <div class="out" id="to" dir="auto"></div>
+  <div class="row" style="margin-top:10px"><button class="btn o s" id="cp">نسخ</button><button class="btn o s" id="tts">🔊 نطق</button><button class="btn o s" id="shr">مشاركة</button><button class="btn o s" id="fav">⭐ حفظ</button></div>
+  <input type="file" id="tf" accept=".txt,.srt,.md,.vtt" class="hide">
  </div>
 </div>
 
-<div id="md" class="hide">
- <div class="card"><div class="mu" id="mi" style="margin-bottom:10px"></div><input type="search" id="ms" placeholder="ابحث عن لغة...">
- <div id="ml"></div></div>
+<div id="md" class="hide"><div class="card"><div class="mu" id="mi" style="margin-bottom:10px"></div><input type="search" id="ms" placeholder="ابحث عن لغة..."><div id="ml"></div></div></div>
+
+<div id="tl" class="hide">
+ <div class="card"><b>أدوات النص</b>
+  <textarea id="ux" dir="auto" placeholder="الصق النص هنا" style="margin-top:10px"></textarea>
+  <div class="row" style="margin-top:10px"><button class="btn o s" data-u="b64e">Base64 ترميز</button><button class="btn o s" data-u="b64d">فك Base64</button><button class="btn o s" data-u="jf">تنسيق JSON</button><button class="btn o s" data-u="jm">تصغير JSON</button><button class="btn o s" data-u="up">أحرف كبيرة</button><button class="btn o s" data-u="lo">أحرف صغيرة</button><button class="btn o s" data-u="cn">عدّاد</button><button class="btn o s" data-u="cp">نسخ</button></div>
+  <div class="mu" id="um" style="margin-top:8px"></div></div>
+ <div class="card"><b>مولّد QR</b>
+  <input type="text" id="qt" dir="auto" placeholder="نص أو رابط" style="margin-top:10px">
+  <div class="row" style="margin-top:10px"><button class="btn s" id="qg">إنشاء</button><button class="btn o s hide" id="qs">حفظ PNG</button></div>
+  <canvas id="qc" class="hide" style="margin-top:12px;max-width:100%;border-radius:14px"></canvas></div>
+ <div class="card"><b>مولّد كلمات المرور</b>
+  <div class="row" style="margin-top:10px"><input type="range" id="pw" min="8" max="40" value="16"><span class="mu" id="pwv">16</span><button class="btn s" id="pg">توليد</button></div>
+  <div class="out" id="po" dir="ltr" style="min-height:40px"></div></div>
+ <div class="card"><b>قفل التطبيق (PIN)</b>
+  <div class="row" style="margin-top:10px"><input type="password" id="pin" inputmode="numeric" placeholder="رمز من 4 أرقام فأكثر" style="flex:1"><button class="btn s" id="ps">تفعيل</button><button class="btn o s" id="pr">إلغاء</button></div>
+  <div class="mu" id="pm" style="margin-top:8px"></div></div>
 </div>
+
+<div id="hs" class="hide"><div class="card"><div class="seg" id="hseg"><button data-h="c" class="on">تحويلات</button><button data-h="t">ترجمات</button><button data-h="f">⭐ المفضلة</button></div><div id="hl"></div><button class="btn o s" id="hc" style="margin-top:12px">مسح السجل</button></div></div>
 </div>
+
+<div class="sheet hide" id="pk"><div class="sh"><input type="search" id="pq" placeholder="ابحث عن لغة بالعربي أو الإنجليزي..."><div id="pl"></div></div></div>
+<div class="sheet hide" id="lk" style="align-items:center;justify-content:center"><div class="card" style="width:86%;max-width:360px;margin:0"><b>التطبيق مقفل</b><input type="password" id="li" inputmode="numeric" placeholder="أدخل الرمز" style="margin:12px 0"><button class="btn" id="lo" style="width:100%">فتح</button><div class="mu" id="lm" style="margin-top:8px"></div></div></div>
 
 <script src="lib/ffmpeg.js"></script>
 <script src="lib/jspdf.umd.min.js"></script>
+<script src="lib/qrcode.js"></script>
 <script>
 const $=i=>document.getElementById(i);
 const NAT=()=>!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
-const LG={af:'الأفريقانية',ar:'العربية',be:'البيلاروسية',bg:'البلغارية',bn:'البنغالية',ca:'الكتالونية',cs:'التشيكية',cy:'الويلزية',da:'الدنماركية',de:'الألمانية',el:'اليونانية',en:'الإنجليزية',eo:'الإسبرانتو',es:'الإسبانية',et:'الإستونية',fa:'الفارسية',fi:'الفنلندية',fr:'الفرنسية',ga:'الأيرلندية',gl:'الجاليكية',gu:'الغوجاراتية',he:'العبرية',hi:'الهندية',hr:'الكرواتية',ht:'الكريولية الهايتية',hu:'المجرية',id:'الإندونيسية',is:'الأيسلندية',it:'الإيطالية',ja:'اليابانية',ka:'الجورجية',kn:'الكانادا',ko:'الكورية',lt:'الليتوانية',lv:'اللاتفية',mk:'المقدونية',mr:'الماراثية',ms:'الملايو',mt:'المالطية',nl:'الهولندية',no:'النرويجية',pl:'البولندية',pt:'البرتغالية',ro:'الرومانية',ru:'الروسية',sk:'السلوفاكية',sl:'السلوفينية',sq:'الألبانية',sv:'السويدية',sw:'السواحلية',ta:'التاميلية',te:'التيلوجو',th:'التايلاندية',tl:'التاغالوغية',tr:'التركية',uk:'الأوكرانية',ur:'الأردية',vi:'الفيتنامية',zh:'الصينية'};
+const LS={g:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},s:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const CODES='af ar be bg bn ca cs cy da de el en eo es et fa fi fr ga gl gu he hi hr ht hu id is it ja ka kn ko lt lv mk mr ms mt nl no pl pt ro ru sk sl sq sv sw ta te th tl tr uk ur vi zh'.split(' ');
+const ARN='الأفريقانية|العربية|البيلاروسية|البلغارية|البنغالية|الكتالونية|التشيكية|الويلزية|الدنماركية|الألمانية|اليونانية|الإنجليزية|الإسبرانتو|الإسبانية|الإستونية|الفارسية|الفنلندية|الفرنسية|الأيرلندية|الجاليكية|الغوجاراتية|العبرية|الهندية|الكرواتية|الكريولية الهايتية|المجرية|الإندونيسية|الأيسلندية|الإيطالية|اليابانية|الجورجية|الكانادا|الكورية|الليتوانية|اللاتفية|المقدونية|الماراثية|الملايو|المالطية|الهولندية|النرويجية|البولندية|البرتغالية|الرومانية|الروسية|السلوفاكية|السلوفينية|الألبانية|السويدية|السواحلية|التاميلية|التيلوجو|التايلاندية|التاغالوغية|التركية|الأوكرانية|الأردية|الفيتنامية|الصينية'.split('|');
+const ENN='Afrikaans,Arabic,Belarusian,Bulgarian,Bengali,Catalan,Czech,Welsh,Danish,German,Greek,English,Esperanto,Spanish,Estonian,Persian,Finnish,French,Irish,Galician,Gujarati,Hebrew,Hindi,Croatian,Haitian Creole,Hungarian,Indonesian,Icelandic,Italian,Japanese,Georgian,Kannada,Korean,Lithuanian,Latvian,Macedonian,Marathi,Malay,Maltese,Dutch,Norwegian,Polish,Portuguese,Romanian,Russian,Slovak,Slovenian,Albanian,Swedish,Swahili,Tamil,Telugu,Thai,Tagalog,Turkish,Ukrainian,Urdu,Vietnamese,Chinese'.split(',');
+const LG={},EN={};CODES.forEach((c,i)=>{LG[c]=ARN[i];EN[c]=ENN[i]});LG.auto='اكتشاف تلقائي';
 
-// tabs
+/* tabs */
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
- ['cv','tr','md'].forEach(t=>$(t).classList.toggle('hide',t!==b.dataset.t));
- if(b.dataset.t==='md')drawM();
+ ['cv','tr','md','tl','hs'].forEach(t=>$(t).classList.toggle('hide',t!==b.dataset.t));
+ if(b.dataset.t==='md')drawM();if(b.dataset.t==='hs')drawH();
 });
 
-/* ================= CONVERT ================= */
+/* ===== helpers: save / history ===== */
+const esc=v=>String(v).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const b64=blob=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(blob)});
+async function saveFiles(list){
+ if(NAT()){
+  const {Filesystem,Share}=Capacitor.Plugins,uris=[];let doc=true;
+  for(const o of list){const data=await b64(o.blob);let r;
+   try{r=await Filesystem.writeFile({path:'OmniConvert/'+o.name,data,directory:'DOCUMENTS',recursive:true})}
+   catch(e){doc=false;r=await Filesystem.writeFile({path:o.name,data,directory:'CACHE'})}
+   uris.push(r.uri)}
+  try{await Share.share({title:list[0].name,files:uris})}catch(e){}
+  return doc?'تم الحفظ في: Documents/OmniConvert':'جاهز للمشاركة';
+ }
+ for(const o of list){const a=document.createElement('a');a.href=URL.createObjectURL(o.blob);a.download=o.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+ return 'تم التنزيل';
+}
+const H=()=>LS.g('oc_h',[]);const addH=x=>{const h=H();h.unshift({...x,d:Date.now()});LS.s('oc_h',h.slice(0,150))};
+const mb=n=>(n/1048576).toFixed(2)+' MB';
+
+/* ===== CONVERT ===== */
 const S=x=>x.split(' ');
 const IN={image:S('png jpg jpeg webp gif bmp svg ico avif jfif tiff tga ppm pgm pbm pcx dds jp2'),video:S('mp4 mkv avi mov wmv flv webm m4v mpg mpeg 3gp ogv ts mts m2ts asf'),audio:S('mp3 wav ogg flac aac m4a wma opus aiff ac3 mka mp2 au caf'),data:S('json csv tsv'),doc:S('md html htm txt')};
 const NAMES={image:'صور',video:'فيديو',audio:'صوت',data:'بيانات',doc:'نصوص'};
 const OUT={image:S('png jpg webp bmp gif tiff ico ppm pgm pbm pdf'),video:S('mp4 mkv mov webm avi flv 3gp wmv mpg ogv ts gif'),audio:S('mp3 wav ogg flac aac m4a opus aiff wma ac3 mp2 au mka')};
-const VAUD=S('mp3 wav ogg flac aac m4a opus');
-const CANVAS_IN=S('png jpg jpeg webp gif bmp svg ico avif jfif'),CANVAS_OUT=S('png jpg webp');
-let file,cat,ext,to,out,FF;
-const targets=()=>{
- let t;
- if(cat==='data')t=ext==='json'?S('csv tsv xml yaml'):ext==='csv'?['json','tsv']:['json','csv'];
- else if(cat==='doc')t=ext==='md'?['html','txt']:ext==='txt'?['html']:['txt'];
- else t=OUT[cat];
- return t.filter(x=>x!==ext&&!(ext==='jpeg'&&x==='jpg'));
-};
-function detect(f){
- let e=(f.name.split('.').pop()||'').toLowerCase();
- for(const k in IN)if(IN[k].includes(e))return [k,e];
- const t=f.type;
- return [t.startsWith('image')?'image':t.startsWith('video')?'video':t.startsWith('audio')?'audio':null,e];
+const VAUD=S('mp3 wav ogg flac aac m4a opus'),CIN=S('png jpg jpeg webp gif bmp svg ico avif jfif'),COUT=S('png jpg webp');
+let files=[],cat,ext,to,results=[],FF;
+const detect=f=>{const e=(f.name.split('.').pop()||'').toLowerCase();for(const k in IN)if(IN[k].includes(e))return[k,e];const t=f.type;return[t.startsWith('image')?'image':t.startsWith('video')?'video':t.startsWith('audio')?'audio':null,e]};
+const targets=()=>{let t;if(cat==='data')t=ext==='json'?S('csv tsv xml yaml'):ext==='csv'?['json','tsv']:['json','csv'];else if(cat==='doc')t=ext==='md'?['html','txt']:ext==='txt'?['html']:['txt'];else t=OUT[cat];return t.filter(x=>x!==ext&&!(ext==='jpeg'&&x==='jpg'))};
+$('drop').onclick=()=>$('fi').click();
+$('fi').onchange=e=>e.target.files.length&&load([...e.target.files]);
+const chip=x=>`<div class="f" data-f="${x}">${x}</div>`;
+function showOpts(){
+ const c=cat,v=c==='video',a=c==='audio',i=c==='image';
+ $('opts').classList.toggle('hide',!(i||v||a)||!to);
+ $('oi').classList.toggle('hide',!i);$('ov').classList.toggle('hide',!(v&&!VAUD.includes(to)));$('ot').classList.toggle('hide',!(v||a));
+ $('mgw').classList.toggle('hide',!(i&&to==='pdf'&&files.length>1));
 }
-const drop=$('drop');
-drop.onclick=()=>$('fi').click();
-$('fi').onchange=e=>e.target.files[0]&&load(e.target.files[0]);
-function chip(x){return `<div class="f" data-f="${x}">${x}</div>`}
-function load(f){
- file=f;[cat,ext]=detect(f);
- $('fn').textContent=f.name;$('fm').textContent=(f.size/1048576).toFixed(2)+' MB';
- to=null;$('go').disabled=true;$('msg').textContent='';$('bar').classList.add('hide');
- if(!cat){$('cat').textContent='غير معروف';$('fmts').innerHTML='<p class="mu">نوع الملف غير مدعوم. المدعوم: صور، فيديو، صوت، JSON/CSV، نصوص.</p>';$('qrow').classList.add('hide')}
+function load(list){
+ [cat,ext]=detect(list[0]);files=cat?list.filter(f=>detect(f)[0]===cat):list;
+ const skipped=list.length-files.length;
+ $('fn').textContent=files.length>1?files.length+' ملفات':files[0].name;
+ $('fm').textContent=mb(files.reduce((s,f)=>s+f.size,0))+(skipped?` — تم تجاهل ${skipped} ملف من نوع مختلف`:'');
+ to=null;$('go').disabled=true;$('msg').textContent='';$('bar').classList.add('hide');$('opts').classList.add('hide');
+ if(!cat){$('cat').textContent='غير معروف';$('fmts').innerHTML='<p class="mu">نوع الملف غير مدعوم. المدعوم: صور، فيديو، صوت، JSON/CSV، نصوص.</p>'}
  else{
   $('cat').textContent='تم التعرّف: '+NAMES[cat];
-  let h='';
-  if(cat==='video'){const v=targets().filter(x=>!VAUD.includes(x));h+='<h3>فيديو</h3><div class="grid">'+v.map(chip).join('')+'</div><h3>استخراج الصوت فقط</h3><div class="grid">'+VAUD.map(chip).join('')+'</div>'}
-  else h+='<h3>حوّل إلى:</h3><div class="grid">'+targets().map(chip).join('')+'</div>';
-  $('fmts').innerHTML=h;
-  $('qrow').classList.toggle('hide',!['image','video','audio'].includes(cat));
-  document.querySelectorAll('.f').forEach(el=>el.onclick=()=>{
-   document.querySelectorAll('.f').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');to=el.dataset.f;$('go').disabled=false});
+  $('fmts').innerHTML=cat==='video'?'<h3>فيديو</h3><div class="grid">'+targets().filter(x=>!VAUD.includes(x)).map(chip).join('')+'</div><h3>استخراج الصوت فقط</h3><div class="grid">'+VAUD.map(chip).join('')+'</div>':'<h3>حوّل إلى:</h3><div class="grid">'+targets().map(chip).join('')+'</div>';
+  document.querySelectorAll('.f').forEach(el=>el.onclick=()=>{document.querySelectorAll('.f').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');to=el.dataset.f;$('go').disabled=false;showOpts()});
  }
  $('s1').classList.add('hide');$('s2').classList.remove('hide');$('s3').classList.add('hide');
 }
 $('rs').onclick=()=>{$('s1').classList.remove('hide');$('s2').classList.add('hide');$('s3').classList.add('hide');$('fi').value=''};
 $('q').oninput=e=>$('qv').textContent=e.target.value+'%';
 const prog=p=>{$('bar').classList.remove('hide');$('bb').style.width=p+'%'};
-
 async function ffm(){
- if(FF)return FF;
- if(!window.FFmpegWASM)throw new Error('المحرك غير موجود');
+ if(FF)return FF;if(!window.FFmpegWASM)throw new Error('المحرك غير موجود');
  $('msg').textContent='جاري تشغيل المحرك...';
- const f=new FFmpegWASM.FFmpeg();
- f.on('progress',({progress})=>{if(progress>=0&&progress<=1)prog(Math.max(5,Math.round(progress*100)))});
- const B=new URL('lib/',location.href).href;
- await f.load({coreURL:B+'ffmpeg-core.js',wasmURL:B+'ffmpeg-core.wasm'});
- return FF=f;
+ const f=new FFmpegWASM.FFmpeg();f.on('progress',({progress})=>{if(progress>=0&&progress<=1)prog(Math.max(5,Math.round(progress*100)))});
+ const B=new URL('lib/',location.href).href;await f.load({coreURL:B+'ffmpeg-core.js',wasmURL:B+'ffmpeg-core.wasm'});return FF=f;
 }
-async function runFF(inName,args,outName,data){
- const f=await ffm();
- await f.writeFile(inName,data||new Uint8Array(await file.arrayBuffer()));
- const r=await f.exec(['-y','-i',inName,...args,outName]);
- if(r!==0){try{await f.deleteFile(inName)}catch(e){}throw new Error('فشل المحرك — الملف قد يكون تالفًا أو كبيرًا جدًا')}
- const d=await f.readFile(outName);
- try{await f.deleteFile(inName);await f.deleteFile(outName)}catch(e){}
- return d;
+async function runFF(f,inName,args,outName,data,pre=[]){
+ const m=await ffm();await m.writeFile(inName,data||new Uint8Array(await f.arrayBuffer()));
+ const r=await m.exec(['-y',...pre,'-i',inName,...args,outName]);
+ if(r!==0){try{await m.deleteFile(inName)}catch(e){}throw new Error('فشل المحرك — الملف قد يكون تالفًا أو كبيرًا جدًا')}
+ const d=await m.readFile(outName);try{await m.deleteFile(inName);await m.deleteFile(outName)}catch(e){}return d;
 }
 $('go').onclick=async()=>{
- $('go').disabled=true;$('msg').textContent='جاري التحويل...';prog(5);$('s3').classList.add('hide');
- try{out=await conv();prog(100);
-  $('rn').textContent=out.name+' — '+(out.blob.size/1048576).toFixed(2)+' MB';$('dm').textContent='';$('s3').classList.remove('hide');$('msg').textContent='';
+ $('go').disabled=true;$('s3').classList.add('hide');results=[];
+ try{
+  if(cat==='image'&&to==='pdf'&&files.length>1&&$('mg').checked){
+   $('msg').textContent='جاري الدمج...';const J=window.jspdf.jsPDF;let d;
+   for(let i=0;i<files.length;i++){const cv=await canvasOf(files[i],detect(files[i])[1]),w=cv.width,h=cv.height;
+    if(!d)d=new J({orientation:w>h?'l':'p',unit:'px',format:[w,h]});else d.addPage([w,h],w>h?'l':'p');
+    d.addImage(cv.toDataURL('image/jpeg',$('q').value/100),'JPEG',0,0,w,h);prog(Math.round((i+1)/files.length*100))}
+   results.push({blob:d.output('blob'),name:'merged.pdf',inSize:files.reduce((s,f)=>s+f.size,0)});
+  }else for(let i=0;i<files.length;i++){
+   $('msg').textContent=`جاري التحويل ${i+1}/${files.length}...`;prog(5);
+   const r=await conv(files[i],detect(files[i])[1]);r.inSize=files[i].size;results.push(r);
+  }
+  prog(100);$('msg').textContent='';
+  results.forEach(r=>addH({k:'c',n:r.name,s:r.blob.size}));
+  drawR();
  }catch(e){$('msg').textContent='فشل: '+(e.message||e)}
  $('go').disabled=false;
 };
-$('dl').onclick=async()=>{
- if(NAT()){
-  try{
-   const {Filesystem,Share}=Capacitor.Plugins;
-   const data=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(out.blob)});
-   let res;
-   try{res=await Filesystem.writeFile({path:'OmniConvert/'+out.name,data,directory:'DOCUMENTS',recursive:true});$('dm').textContent='تم الحفظ في: Documents/OmniConvert'}
-   catch(e){res=await Filesystem.writeFile({path:out.name,data,directory:'CACHE'})}
-   await Share.share({title:out.name,url:res.uri});
-  }catch(e){$('dm').textContent='تعذر الحفظ: '+(e.message||e)}
-  return;
- }
- const a=document.createElement('a');a.href=URL.createObjectURL(out.blob);a.download=out.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-};
-const base=()=>file.name.replace(/\.[^.]+$/,'');
-const esc=v=>String(v).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function drawR(){
+ $('rl').innerHTML=results.map((r,i)=>{const p=Math.round((1-r.blob.size/r.inSize)*100);
+  return `<div class="m"><div style="min-width:0"><div style="word-break:break-all;font-weight:700">${esc(r.name)}</div><div class="mu">${mb(r.blob.size)} ${p>0?`— وفّرت ${p}%`:p<0?`— أكبر بـ ${-p}%`:''}</div></div><button class="btn s" data-i="${i}">حفظ</button></div>`}).join('');
+ $('rl').querySelectorAll('[data-i]').forEach(b=>b.onclick=async()=>{$('dm').textContent=await saveFiles([results[+b.dataset.i]]).catch(e=>'تعذر الحفظ: '+e.message)});
+ $('sa').classList.toggle('hide',results.length<2);$('dm').textContent='';$('s3').classList.remove('hide');
+}
+$('sa').onclick=async()=>{$('dm').textContent=await saveFiles(results).catch(e=>'تعذر الحفظ: '+e.message)};
+const base=f=>f.name.replace(/\.[^.]+$/,'');
 const mk=(s,n)=>({blob:new Blob([s],{type:'text/plain;charset=utf-8'}),name:n});
 const MIME={mp4:'video/mp4',mkv:'video/x-matroska',mov:'video/quicktime',webm:'video/webm',avi:'video/x-msvideo',gif:'image/gif',mp3:'audio/mpeg',wav:'audio/wav',ogg:'audio/ogg',flac:'audio/flac',png:'image/png',jpg:'image/jpeg',webp:'image/webp',pdf:'application/pdf'};
 const mkb=(d,n,e)=>({blob:new Blob([d],{type:MIME[e]||'application/octet-stream'}),name:n});
-
-async function bitmap(){
- let blobOrFile=file;
- if(!CANVAS_IN.includes(ext)){const d=await runFF('in.'+ext,['-frames:v','1'],'t.png');blobOrFile=new Blob([d],{type:'image/png'})}
- try{return await createImageBitmap(blobOrFile)}
- catch(e){return await new Promise((ok,no)=>{const i=new Image(),u=URL.createObjectURL(blobOrFile);i.onload=()=>ok(i);i.onerror=()=>no(new Error('تعذر قراءة الصورة'));i.src=u})}
+async function bitmap(f,e){
+ let src=f;if(!CIN.includes(e))src=new Blob([await runFF(f,'in.'+e,['-frames:v','1'],'t.png')],{type:'image/png'});
+ try{return await createImageBitmap(src)}catch(x){return await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('تعذر قراءة الصورة'));i.src=URL.createObjectURL(src)})}
 }
-async function conv(){
- const b=base(),qv=+$('q').value;
- const crf=String(Math.round(36-(qv-10)*18/90)),ab=Math.round(64+(qv-10)*256/90)+'k';
+async function canvasOf(f,e){
+ const bm=await bitmap(f,e),sc=+$('rz').value,rot=+$('rt').value,w=Math.max(1,Math.round((bm.width||bm.naturalWidth)*sc)),h=Math.max(1,Math.round((bm.height||bm.naturalHeight)*sc));
+ const cv=document.createElement('canvas'),sw=rot===90||rot===270;cv.width=sw?h:w;cv.height=sw?w:h;const x=cv.getContext('2d');
+ if(to==='jpg'||to==='pdf'){x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height)}
+ x.translate(cv.width/2,cv.height/2);x.rotate(rot*Math.PI/180);x.drawImage(bm,-w/2,-h/2,w,h);return cv;
+}
+async function conv(f,e){
+ const b=base(f),qv=+$('q').value,crf=String(Math.round(36-(qv-10)*18/90)),ab=Math.round(64+(qv-10)*256/90)+'k';
  if(cat==='image'){
-  const bm=await bitmap(),w=bm.width||bm.naturalWidth,h=bm.height||bm.naturalHeight;
-  const cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d');
-  if(['jpg','pdf'].includes(to)){x.fillStyle='#fff';x.fillRect(0,0,w,h)}
-  x.drawImage(bm,0,0);
-  if(CANVAS_OUT.includes(to)){
-   const bl=await new Promise(r=>cv.toBlob(r,{png:'image/png',jpg:'image/jpeg',webp:'image/webp'}[to],qv/100));
-   return {blob:bl,name:`${b}.${to}`};
-  }
-  if(to==='pdf'){
-   const J=window.jspdf.jsPDF,d=new J({orientation:w>h?'l':'p',unit:'px',format:[w,h]});
-   d.addImage(cv.toDataURL('image/jpeg',qv/100),'JPEG',0,0,w,h);
-   return {blob:d.output('blob'),name:b+'.pdf'};
-  }
-  const png=new Uint8Array(await (await new Promise(r=>cv.toBlob(r,'image/png'))).arrayBuffer());
+  const cv=await canvasOf(f,e),w=cv.width,h=cv.height;
+  if(COUT.includes(to))return{blob:await new Promise(r=>cv.toBlob(r,{png:'image/png',jpg:'image/jpeg',webp:'image/webp'}[to],qv/100)),name:`${b}.${to}`};
+  if(to==='pdf'){const J=window.jspdf.jsPDF,d=new J({orientation:w>h?'l':'p',unit:'px',format:[w,h]});d.addImage(cv.toDataURL('image/jpeg',qv/100),'JPEG',0,0,w,h);return{blob:d.output('blob'),name:b+'.pdf'}}
+  const png=new Uint8Array(await(await new Promise(r=>cv.toBlob(r,'image/png'))).arrayBuffer());
   const A={ico:['-vf',"scale='min(256,iw)':'min(256,ih)':force_original_aspect_ratio=decrease"],pgm:['-pix_fmt','gray'],pbm:['-pix_fmt','monob']}[to]||[];
-  const d=await runFF('p.png',[...A,'-frames:v','1'],'o.'+to,png);
-  return mkb(d,`${b}.${to}`,to);
+  return mkb(await runFF(f,'p.png',[...A,'-frames:v','1'],'o.'+to,png),`${b}.${to}`,to);
  }
  if(cat==='video'||cat==='audio'){
-  const H=['-c:v','libx264','-preset','ultrafast','-crf',crf,'-pix_fmt','yuv420p','-c:a','aac'];
-  const V={mp4:H,mkv:H,mov:H,flv:H,ts:[...H,'-f','mpegts'],webm:['-c:v','libvpx','-crf',crf,'-b:v','1M','-deadline','realtime','-cpu-used','8','-c:a','libvorbis'],avi:['-c:v','mpeg4','-q:v',String(Math.max(2,Math.round(+crf/1.5))),'-c:a','libmp3lame'],'3gp':['-c:v','mpeg4','-c:a','aac','-ar','44100'],wmv:['-c:v','wmv2','-c:a','wmav2'],mpg:['-c:v','mpeg2video','-c:a','mp2'],ogv:['-c:v','libtheora','-q:v','7','-c:a','libvorbis'],gif:['-vf','fps=12,scale=480:-2:flags=lanczos','-an']};
+  const Hh=['-c:v','libx264','-preset','ultrafast','-crf',crf,'-pix_fmt','yuv420p','-c:a','aac'];
+  const V={mp4:Hh,mkv:Hh,mov:Hh,flv:Hh,ts:[...Hh,'-f','mpegts'],webm:['-c:v','libvpx','-crf',crf,'-b:v','1M','-deadline','realtime','-cpu-used','8','-c:a','libvorbis'],avi:['-c:v','mpeg4','-q:v',String(Math.max(2,Math.round(+crf/1.5))),'-c:a','libmp3lame'],'3gp':['-c:v','mpeg4','-c:a','aac','-ar','44100'],wmv:['-c:v','wmv2','-c:a','wmav2'],mpg:['-c:v','mpeg2video','-c:a','mp2'],ogv:['-c:v','libtheora','-q:v','7','-c:a','libvorbis'],gif:['-vf','fps=12,scale=480:-2:flags=lanczos','-an']};
   const A={mp3:['-vn','-c:a','libmp3lame','-b:a',ab],wav:['-vn'],ogg:['-vn','-c:a','libvorbis','-b:a',ab],flac:['-vn','-c:a','flac'],aac:['-vn','-c:a','aac','-b:a',ab],m4a:['-vn','-c:a','aac','-b:a',ab],opus:['-vn','-c:a','libopus','-b:a',ab],aiff:['-vn'],wma:['-vn','-c:a','wmav2','-b:a',ab],ac3:['-vn','-c:a','ac3','-b:a','192k'],mp2:['-vn','-c:a','mp2'],au:['-vn'],mka:['-vn','-c:a','libvorbis']};
-  const args=A[to]||V[to]||[];
-  const d=await runFF('in.'+ext,args,'o.'+to);
-  return mkb(d,`${b}.${to}`,to);
+  const t1=+$('t1').value||0,t2=+$('t2').value||0,pre=t1?['-ss',String(t1)]:[],dur=t2>t1?['-t',String(t2-t1)]:[];
+  let args=[...(A[to]||V[to]||[])];
+  if(cat==='video'&&!A[to]){const rs=$('rs2').value;if(rs!=='0'&&to!=='gif')args.push('-vf','scale=-2:'+rs);if($('mu').checked)args.push('-an')}
+  return mkb(await runFF(f,'in.'+e,[...args,...dur],'o.'+to,null,pre),`${b}.${to}`,to);
  }
- const t=await file.text();
+ const t=await f.text();
  if(cat==='data'){
-  if(ext==='json'){const j=JSON.parse(t),R=Array.isArray(j)?j:[j];
-   if(to==='csv'||to==='tsv'){const d=to==='csv'?',':'\t',h=[...new Set(R.flatMap(o=>Object.keys(o)))];
-    const q=v=>{v=v==null?'':typeof v==='object'?JSON.stringify(v):String(v);return /[",\n\t]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
-    return mk([h.join(d),...R.map(o=>h.map(k=>q(o[k])).join(d))].join('\n'),b+'.'+to)}
+  if(e==='json'){const j=JSON.parse(t),R=Array.isArray(j)?j:[j];
+   if(to==='csv'||to==='tsv'){const d=to==='csv'?',':'\t',h=[...new Set(R.flatMap(o=>Object.keys(o)))];const q=v=>{v=v==null?'':typeof v==='object'?JSON.stringify(v):String(v);return /[",\n\t]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};return mk([h.join(d),...R.map(o=>h.map(k=>q(o[k])).join(d))].join('\n'),b+'.'+to)}
    if(to==='xml')return mk('<?xml version="1.0"?>\n<root>\n'+R.map(o=>'  <item>'+Object.entries(o).map(([k,v])=>`<${k}>${esc(typeof v==='object'?JSON.stringify(v):v)}</${k}>`).join('')+'</item>').join('\n')+'\n</root>',b+'.xml');
    return mk(R.map(o=>'- '+Object.entries(o).map(([k,v])=>`${k}: ${JSON.stringify(v)}`).join('\n  ')).join('\n'),b+'.yaml')}
-  const d=ext==='csv'?',':'\t',rows=t.trim().split(/\r?\n/).map(l=>l.split(d).map(c=>c.replace(/^"|"$/g,'')));
+  const d=e==='csv'?',':'\t',rows=t.trim().split(/\r?\n/).map(l=>l.split(d).map(c=>c.replace(/^"|"$/g,'')));
   if(to==='json'){const h=rows.shift();return mk(JSON.stringify(rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]]))),null,2),b+'.json')}
-  const n=to==='csv'?',':'\t';return mk(rows.map(r=>r.join(n)).join('\n'),b+'.'+to);
+  return mk(rows.map(r=>r.join(to==='csv'?',':'\t')).join('\n'),b+'.'+to);
  }
- if(ext==='md'&&to==='html')return mk('<!DOCTYPE html><meta charset=utf-8><body dir=auto>'+t.replace(/^### (.*)$/gm,'<h3>$1</h3>').replace(/^## (.*)$/gm,'<h2>$1</h2>').replace(/^# (.*)$/gm,'<h1>$1</h1>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n{2,}/g,'<br><br>'),b+'.html');
+ if(e==='md'&&to==='html')return mk('<!DOCTYPE html><meta charset=utf-8><body dir=auto>'+t.replace(/^### (.*)$/gm,'<h3>$1</h3>').replace(/^## (.*)$/gm,'<h2>$1</h2>').replace(/^# (.*)$/gm,'<h1>$1</h1>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n{2,}/g,'<br><br>'),b+'.html');
  if(to==='html')return mk('<!DOCTYPE html><meta charset=utf-8><pre>'+esc(t)+'</pre>',b+'.html');
- if(ext==='html'||ext==='htm'){const d=new DOMParser().parseFromString(t,'text/html');return mk(d.body.textContent,b+'.txt')}
+ if(e==='html'||e==='htm'){const d=new DOMParser().parseFromString(t,'text/html');return mk(d.body.textContent,b+'.txt')}
  return mk(t,b+'.'+to);
 }
 
-/* ================= TRANSLATE ================= */
-const opts=a=>(a?'<option value="auto">اكتشاف تلقائي</option>':'')+Object.entries(LG).sort((x,y)=>x[1].localeCompare(y[1],'ar')).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
-$('sl').innerHTML=opts(true);$('tl').innerHTML=opts(false);$('tl').value='ar';
-let mode='auto',have=[];
+/* ===== LANGUAGE PICKER ===== */
+let SL='auto',TL='ar',pkCb;
+const lbl=()=>{$('sl').textContent=LG[SL];$('tgl').textContent=LG[TL]};lbl();
+function pkDraw(src){
+ const q=$('pq').value.trim().toLowerCase(),rec=LS.g('oc_rec',[]);
+ let L=CODES.filter(c=>!q||LG[c].includes(q)||EN[c].toLowerCase().includes(q)||c===q);
+ if(!q){L=[...rec.filter(c=>CODES.includes(c)),...L.filter(c=>!rec.includes(c))]}
+ if(src&&(!q||'تلقائي auto'.includes(q)))L=['auto',...L];
+ $('pl').innerHTML=L.map(c=>`<div class="m" data-c="${c}"><div><b>${LG[c]}</b> <span class="mu">${EN[c]||''}</span></div><span class="mu">${c}</span></div>`).join('')||'<p class="mu">لا نتائج</p>';
+ $('pl').querySelectorAll('[data-c]').forEach(el=>el.onclick=()=>{const c=el.dataset.c;if(c!=='auto')LS.s('oc_rec',[c,...LS.g('oc_rec',[]).filter(x=>x!==c)].slice(0,6));$('pk').classList.add('hide');pkCb(c)});
+}
+function pick(src,cb){pkCb=cb;$('pq').value='';pkDraw(src);$('pq').oninput=()=>pkDraw(src);$('pk').classList.remove('hide')}
+$('pk').onclick=e=>{if(e.target===$('pk'))$('pk').classList.add('hide')};
+$('sl').onclick=()=>pick(true,c=>{SL=c;lbl()});$('tgl').onclick=()=>pick(false,c=>{TL=c;lbl()});
+$('sw').onclick=()=>{if(SL==='auto')return;[SL,TL]=[TL,SL];lbl();const o=$('to').textContent;if(o){$('tx').value=o;$('to').textContent=''}};
+
+/* ===== TRANSLATE ===== */
+let mode='auto',have=[],last=null;
 document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('#mode button').forEach(x=>x.classList.toggle('on',x===b))});
-$('sw').onclick=()=>{const s=$('sl').value,t=$('tl').value;if(s==='auto')return;$('sl').value=t;$('tl').value=s;const o=$('to').textContent;if(o){$('tx').value=o;$('to').textContent=''}};
-$('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('to').textContent);$('tm').textContent='تم النسخ'}catch(e){$('tm').textContent='تعذر النسخ'}};
 const chunks=(t,n)=>{const r=[];let c='';for(const p of t.split(/(?<=[.!?؟。\n])/)){if((c+p).length>n&&c){r.push(c);c=''}c+=p;while(c.length>n){r.push(c.slice(0,n));c=c.slice(n)}}if(c)r.push(c);return r};
 async function onl(t,s,d){
- const R=[];
- try{for(const c of chunks(t,1200)){const j=await (await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=${s}&tl=${d}&dt=t&q=${encodeURIComponent(c)}`)).json();R.push(j[0].map(x=>x[0]).join(''))}return R.join('')}
- catch(e){
-  R.length=0;
-  for(const c of chunks(t,450)){const j=await (await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(c)}&langpair=${s==='auto'?'Autodetect':s}|${d}`)).json();R.push(j.responseData.translatedText)}
-  return R.join('');
- }
+ const R=[];let det='';
+ try{for(const c of chunks(t,1200)){const j=await(await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=${s}&tl=${d}&dt=t&q=${encodeURIComponent(c)}`)).json();R.push(j[0].map(x=>x[0]).join(''));det=det||j[2]}return{t:R.join(''),det}}
+ catch(e){R.length=0;for(const c of chunks(t,450)){const j=await(await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(c)}&langpair=${s==='auto'?'Autodetect':s}|${d}`)).json();R.push(j.responseData.translatedText)}return{t:R.join(''),det:''}}
 }
 async function refreshM(){if(!NAT())return;try{have=(await Capacitor.Plugins.Translation.getDownloadedModels()).languages||[]}catch(e){}}
 async function off(t,s,d){
  if(!NAT())throw new Error('الأوفلاين متاح في تطبيق أندرويد فقط');
  if(s==='auto')throw new Error('اختر لغة المصدر للترجمة أوفلاين');
- await refreshM();
- const miss=[s,d].filter(l=>l!=='en'&&!have.includes(l));
+ await refreshM();const miss=[s,d].filter(l=>l!=='en'&&!have.includes(l));
  if(miss.length)throw new Error('حمّل نماذج: '+miss.map(l=>LG[l]).join('، ')+' من تبويب النماذج');
  const R=[];for(const c of chunks(t,2000))R.push((await Capacitor.Plugins.Translation.translate({text:c,sourceLanguage:s,targetLanguage:d})).text);
- return R.join('');
+ return{t:R.join(''),det:''};
+}
+async function tr(t,s,d){
+ if(mode==='off')return{...await off(t,s,d),how:'أوفلاين'};
+ if(mode==='on')return{...await onl(t,s,d),how:'أونلاين'};
+ await refreshM();
+ if(NAT()&&s!=='auto'&&[s,d].every(l=>l==='en'||have.includes(l))){try{return{...await off(t,s,d),how:'أوفلاين'}}catch(e){}}
+ try{return{...await onl(t,s,d),how:'أونلاين'}}catch(e){throw new Error('لا يوجد اتصال، وحمّل نماذج اللغتين للترجمة أوفلاين')}
 }
 $('tgo').onclick=async()=>{
- const t=$('tx').value.trim();if(!t)return;
- const s=$('sl').value,d=$('tl').value;$('tgo').disabled=true;$('tm').textContent='جاري الترجمة...';
- try{
-  let r,how;
-  if(mode==='off'){r=await off(t,s,d);how='أوفلاين'}
-  else if(mode==='on'){r=await onl(t,s,d);how='أونلاين'}
-  else{
-   await refreshM();
-   const can=NAT()&&s!=='auto'&&[s,d].every(l=>l==='en'||have.includes(l));
-   if(can){try{r=await off(t,s,d);how='أوفلاين'}catch(e){r=await onl(t,s,d);how='أونلاين'}}
-   else{try{r=await onl(t,s,d);how='أونلاين'}catch(e){throw new Error('لا يوجد اتصال، وحمّل نماذج اللغتين للترجمة أوفلاين')}}
-  }
-  $('to').textContent=r;$('tm').textContent='تمت الترجمة ('+how+')';
+ const t=$('tx').value.trim();if(!t)return;$('tgo').disabled=true;$('tm').textContent='جاري الترجمة...';
+ try{const r=await tr(t,SL,TL);$('to').textContent=r.t;
+  $('tm').textContent='تمت ('+r.how+')'+(SL==='auto'&&r.det&&LG[r.det]?' — اللغة: '+LG[r.det]:'');
+  last={a:t,b:r.t,s:SL==='auto'&&r.det?r.det:SL,t:TL,fav:false};addH({k:'t',...last});
  }catch(e){$('tm').textContent='';$('to').textContent=e.message||String(e)}
  $('tgo').disabled=false;
 };
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('to').textContent);$('tm').textContent='تم النسخ'}catch(e){$('tm').textContent='تعذر النسخ'}};
+$('tts').onclick=()=>{const t=$('to').textContent;if(!t||!window.speechSynthesis){$('tm').textContent='النطق غير متاح';return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=TL;speechSynthesis.speak(u)};
+$('shr').onclick=async()=>{const t=$('to').textContent;if(!t)return;if(NAT())try{await Capacitor.Plugins.Share.share({text:t})}catch(e){}else $('cp').click()};
+$('fav').onclick=()=>{if(!last)return;const h=H(),i=h.findIndex(x=>x.k==='t'&&x.a===last.a&&x.b===last.b);if(i>=0){h[i].fav=true;LS.s('oc_h',h);$('tm').textContent='أُضيفت للمفضلة'}};
+$('ff').onclick=()=>$('tf').click();
+$('tf').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;$('tm').textContent='جاري ترجمة الملف...';$('tgo').disabled=true;
+ try{
+  const t=await f.text(),ex=(f.name.split('.').pop()||'txt').toLowerCase();let res;
+  if(ex==='srt'||ex==='vtt'){
+   const re=/((?:\d+\r?\n)?[\d:.,]+ --> [\d:.,]+[^\r\n]*\r?\n)([\s\S]*?)(?=\r?\n\r?\n|\s*$)/g,bl=[];let m;while((m=re.exec(t)))bl.push({h:m[1],t:m[2]});
+   let n=0;const q=[...bl.keys()];
+   await Promise.all(Array.from({length:5},async()=>{while(q.length){const i=q.shift();bl[i].r=(await tr(bl[i].t,SL,TL)).t;$('tm').textContent=`ترجمة ${++n}/${bl.length}`}}));
+   res=(ex==='vtt'?'WEBVTT\n\n':'')+bl.map(b=>b.h+b.r).join('\n\n')+'\n';
+  }else res=(await tr(t,SL,TL)).t;
+  const o=mk(res,f.name.replace(/\.[^.]+$/,'')+'.'+TL+'.'+ex);
+  $('tm').textContent=await saveFiles([o]);
+ }catch(x){$('tm').textContent='فشل: '+(x.message||x)}
+ $('tgo').disabled=false;$('tf').value='';
+};
 
-/* ================= MODELS ================= */
+/* ===== MODELS ===== */
 $('mi').textContent=NAT()?'حمّل نموذج اللغة مرة واحدة (حوالي 30 ميجا) وبعدها تترجم من/إلى هذه اللغة بدون إنترنت. نحتاج اتصالًا وقت التحميل فقط.':'تحميل النماذج متاح في تطبيق أندرويد فقط. الترجمة الأونلاين تعمل هنا.';
-$('ms').oninput=drawM;
-const busy=new Set();
+$('ms').oninput=drawM;const busy=new Set();
 async function drawM(){
- await refreshM();
- const q=$('ms').value.trim().toLowerCase();
- const L=Object.entries(LG).filter(([k,v])=>!q||v.includes(q)||k.includes(q)).sort((a,b)=>(have.includes(b[0])-have.includes(a[0]))||a[1].localeCompare(b[1],'ar'));
- $('ml').innerHTML=L.map(([k,v])=>{const h=have.includes(k),bz=busy.has(k);
-  return `<div class="m"><div><b>${v}</b> <span class="mu">${k}</span></div>${k==='en'?'<span class="ok">مدمجة</span>':h?`<div class="row"><span class="ok">محمّل</span><button class="btn o s" data-d="${k}">حذف</button></div>`:`<button class="btn s" data-g="${k}" ${bz||!NAT()?'disabled':''}>${bz?'جاري التحميل...':'تحميل'}</button>`}</div>`}).join('');
+ await refreshM();const q=$('ms').value.trim().toLowerCase();
+ const L=CODES.filter(k=>!q||LG[k].includes(q)||EN[k].toLowerCase().includes(q)||k===q).sort((a,b)=>(have.includes(b)-have.includes(a))||LG[a].localeCompare(LG[b],'ar'));
+ $('ml').innerHTML=L.map(k=>{const h=have.includes(k),bz=busy.has(k);
+  return `<div class="m"><div><b>${LG[k]}</b> <span class="mu">${EN[k]}</span></div>${k==='en'?'<span class="ok">مدمجة</span>':h?`<div class="row"><span class="ok">محمّل</span><button class="btn o s" data-d="${k}">حذف</button></div>`:`<button class="btn s" data-g="${k}" ${bz||!NAT()?'disabled':''}>${bz?'جاري التحميل...':'تحميل'}</button>`}</div>`}).join('');
  $('ml').querySelectorAll('[data-g]').forEach(b=>b.onclick=async()=>{const k=b.dataset.g;busy.add(k);drawM();try{await Capacitor.Plugins.Translation.downloadModel({language:k})}catch(e){$('mi').textContent='فشل التحميل: '+(e.message||e)}busy.delete(k);drawM()});
  $('ml').querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{try{await Capacitor.Plugins.Translation.deleteDownloadedModel({language:b.dataset.d})}catch(e){}drawM()});
 }
+
+/* ===== TOOLS ===== */
+const u8=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s))),d8=s=>new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)));
+document.querySelectorAll('[data-u]').forEach(b=>b.onclick=async()=>{
+ const x=$('ux'),t=x.value,k=b.dataset.u;$('um').textContent='';
+ try{
+  if(k==='b64e')x.value=u8(t);else if(k==='b64d')x.value=d8(t.trim());
+  else if(k==='jf')x.value=JSON.stringify(JSON.parse(t),null,2);else if(k==='jm')x.value=JSON.stringify(JSON.parse(t));
+  else if(k==='up')x.value=t.toUpperCase();else if(k==='lo')x.value=t.toLowerCase();
+  else if(k==='cn')$('um').textContent=`${t.length} حرف — ${(t.trim().match(/\S+/g)||[]).length} كلمة — ${t?t.split(/\n/).length:0} سطر`;
+  else if(k==='cp'){await navigator.clipboard.writeText(t);$('um').textContent='تم النسخ'}
+ }catch(e){$('um').textContent='خطأ: النص غير صالح لهذه العملية'}
+});
+let qBlob;
+$('qg').onclick=()=>{
+ const t=$('qt').value;if(!t)return;
+ try{qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];const q=qrcode(0,'M');q.addData(t);q.make();
+  const n=q.getModuleCount(),s=8,m=4,c=$('qc');c.width=c.height=(n+2*m)*s;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';
+  for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect((k+m)*s,(r+m)*s,s,s);
+  c.classList.remove('hide');$('qs').classList.remove('hide');
+ }catch(e){alert('النص طويل جدًا لرمز QR')}
+};
+$('qs').onclick=async()=>{const b=await new Promise(r=>$('qc').toBlob(r,'image/png'));await saveFiles([{blob:b,name:'qr.png'}])};
+$('pw').oninput=e=>$('pwv').textContent=e.target.value;
+$('pg').onclick=()=>{const s='abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789!@#$%^&*-_?',n=+$('pw').value,a=new Uint32Array(n);crypto.getRandomValues(a);$('po').textContent=[...a].map(v=>s[v%s.length]).join('')};
+$('po').onclick=async()=>{try{await navigator.clipboard.writeText($('po').textContent)}catch(e){}};
+const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('oc'+s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+$('ps').onclick=async()=>{const p=$('pin').value;if(p.length<4){$('pm').textContent='الرمز 4 أرقام على الأقل';return}LS.s('oc_pin',await sha(p));$('pin').value='';$('pm').textContent='تم تفعيل القفل'};
+$('pr').onclick=()=>{localStorage.removeItem('oc_pin');$('pm').textContent='تم إلغاء القفل'};
+$('lo').onclick=async()=>{if(await sha($('li').value)===LS.g('oc_pin','')){$('lk').classList.add('hide');$('li').value=''}else $('lm').textContent='رمز خاطئ'};
+if(LS.g('oc_pin',''))$('lk').classList.remove('hide');
+
+/* ===== HISTORY ===== */
+let hv='c';
+document.querySelectorAll('#hseg button').forEach(b=>b.onclick=()=>{hv=b.dataset.h;document.querySelectorAll('#hseg button').forEach(x=>x.classList.toggle('on',x===b));drawH()});
+function drawH(){
+ const h=H().map((x,i)=>({...x,i})).filter(x=>hv==='c'?x.k==='c':hv==='t'?x.k==='t':x.k==='t'&&x.fav);
+ $('hl').innerHTML=h.map(x=>x.k==='c'?`<div class="m"><div style="min-width:0"><div style="word-break:break-all;font-weight:700">${esc(x.n)}</div><div class="mu">${mb(x.s)} — ${new Date(x.d).toLocaleString('ar-EG')}</div></div></div>`
+  :`<div class="m" style="align-items:flex-start;flex-direction:column"><div class="mu">${LG[x.s]||x.s} ← ${LG[x.t]||x.t}</div><div dir="auto">${esc(x.a)}</div><div dir="auto" style="font-weight:700">${esc(x.b)}</div><div class="row"><button class="btn o s" data-f="${x.i}">${x.fav?'إزالة ⭐':'⭐'}</button><button class="btn o s" data-r="${x.i}">استخدام</button><button class="btn o s" data-x="${x.i}">حذف</button></div></div>`).join('')||'<p class="mu">لا يوجد شيء هنا بعد</p>';
+ $('hl').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const a=H();a[+b.dataset.f].fav=!a[+b.dataset.f].fav;LS.s('oc_h',a);drawH()});
+ $('hl').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const a=H();a.splice(+b.dataset.x,1);LS.s('oc_h',a);drawH()});
+ $('hl').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const x=H()[+b.dataset.r];$('tx').value=x.a;$('to').textContent=x.b;$('tm').textContent='';document.querySelector('[data-t="tr"]').click()});
+}
+$('hc').onclick=()=>{const a=H().filter(x=>hv==='c'?x.k!=='c':hv==='t'?x.k!=='t'||x.fav:x.k!=='t'||!x.fav);LS.s('oc_h',a);drawH()};
 </script>
 </body>
 </html>

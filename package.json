@@ -1,6 +1,6 @@
 {
   "name": "omniconvert",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
   "scripts": {"postinstall": "node scripts/copy-libs.js"},
   "dependencies": {
@@ -12,6 +12,7 @@
     "@capacitor-mlkit/translation": "^6.2.0",
     "@ffmpeg/ffmpeg": "0.12.10",
     "@ffmpeg/core": "0.12.6",
-    "jspdf": "^2.5.2"
+    "jspdf": "^2.5.2",
+    "qrcode-generator": "1.4.4"
   }
 }
