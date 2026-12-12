@@ -10,8 +10,8 @@
 body{margin:0;background:#000;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:100vh}
 .w{max-width:820px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 16px) 12px 60px}
 .logo{font-weight:800;font-size:22px;margin-bottom:12px}
-.tabs{display:flex;gap:3px;border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:14px;background:#050505}
-.tabs button{flex:1;border:0;background:transparent;color:var(--mu);padding:10px 0;border-radius:999px;font-weight:700;font-size:13px}
+.tabs{display:flex;gap:3px;overflow-x:auto;border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:14px;background:#050505}
+.tabs button{flex:none;padding-inline:14px!important;white-space:nowrap;border:0;background:transparent;color:var(--mu);padding:10px 0;border-radius:999px;font-weight:700;font-size:13px}
 .tabs button.on{background:#fff;color:#000}
 .card{background:#0a0a0a;border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
 #drop{border:2px dashed #333;border-radius:var(--r);padding:42px 14px;text-align:center}
@@ -47,7 +47,7 @@ textarea{min-height:110px;resize:vertical}select{width:auto;flex:1;min-width:0}i
 <body>
 <div class="w">
 <div class="logo row" style="gap:10px"><svg width="30" height="30" viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="230" fill="#fff"/><g fill="#000"><rect x="300" y="250" width="110" height="524" rx="55"/><rect x="300" y="250" width="430" height="110" rx="55"/><rect x="300" y="445" width="340" height="110" rx="55"/><circle cx="710" cy="719" r="55"/></g></svg>Fluxa</div>
-<div class="tabs"><button data-t="cv" class="on">تحويل</button><button data-t="tr">ترجمة</button><button data-t="md">النماذج</button><button data-t="tl">أدوات</button><button data-t="hs">السجل</button></div>
+<div class="tabs"><button data-t="cv" class="on">تحويل</button><button data-t="tr">ترجمة</button><button data-t="qr">QR</button><button data-t="md">النماذج</button><button data-t="tl">أدوات</button><button data-t="hs">السجل</button></div>
 
 <div id="cv">
  <div class="card" id="s1"><div id="drop"><h2>اضغط لاختيار ملف أو أكثر</h2><p>تحويل جماعي، ويعمل بدون إنترنت. يتعرّف على نوع الملف تلقائيًا.</p></div><input type="file" id="fi" class="hide" multiple></div>
@@ -81,6 +81,25 @@ textarea{min-height:110px;resize:vertical}select{width:auto;flex:1;min-width:0}i
  </div>
 </div>
 
+<div id="qr" class="hide">
+ <div class="card"><b>محتوى الـ QR</b><select id="qk" style="width:100%;margin-top:10px"></select><div id="qf"></div></div>
+ <div class="card"><div class="row sp"><b>المعاينة</b><span class="mu" id="qi"></span></div>
+  <div style="text-align:center;margin-top:10px"><canvas id="qcv" width="512" height="512" style="width:100%;max-width:420px;border-radius:16px"></canvas></div>
+  <div class="mu" id="qm" style="margin-top:8px;white-space:pre-line"></div>
+  <div class="row" style="margin-top:10px"><button class="btn s" id="qd1">⬇ PNG</button><button class="btn s" id="qd2">⬇ SVG</button><button class="btn o s" id="qsh">↗ مشاركة</button><button class="btn o s" id="qck">فحص المسح</button></div><div class="mu" id="qs2" style="margin-top:6px"></div></div>
+ <div class="card"><b>القوالب <span class="mu" id="qtc"></span></b><input type="search" id="qtq" placeholder="ابحث: قطة، أسد، أزرق، heart ..." style="margin-top:10px"><div id="qtc2" style="display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:4px"></div><div class="grid2" id="qtg" style="grid-template-columns:repeat(auto-fill,minmax(96px,1fr))"></div><button class="btn o s hide" id="qmore" style="margin-top:12px;width:100%">عرض المزيد</button></div>
+ <div class="card"><b>تخصيص</b>
+  <div class="row" style="margin-top:12px"><label class="row"><span class="mu">اللون</span><input type="color" id="qc1"></label><label class="row"><input type="checkbox" id="qg2"><span>تدرج</span><input type="color" id="qc2"></label></div>
+  <div class="row" style="margin-top:10px"><label class="row"><span class="mu">الخلفية</span><input type="color" id="qcb"></label><label class="row"><input type="checkbox" id="qtr"><span>شفافة</span></label></div>
+  <div class="row" style="margin-top:10px"><label class="row"><input type="checkbox" id="qeo"><span>لون مختلف للعيون</span><input type="color" id="qce"></label></div>
+  <div class="row" style="margin-top:12px"><select id="qst"><option value="square">مربعات</option><option value="tight">مربعات مضغوطة</option><option value="rounded">مدورة</option><option value="dots">نقاط</option><option value="small">نقاط صغيرة</option><option value="diamond">ماسي</option></select><select id="qey"><option value="square">عيون مربعة</option><option value="rounded">عيون مدورة</option><option value="circle">عيون دائرية</option></select></div>
+  <div class="row" style="margin-top:10px"><select id="qec"><option value="L">تصحيح L</option><option value="M">تصحيح M</option><option value="Q">تصحيح Q</option><option value="H">تصحيح H</option></select><select id="qsz"><option value="512">512px</option><option value="1024">1024px</option><option value="2048">2048px</option></select></div>
+  <div class="row" style="margin-top:10px"><span class="mu">الهامش</span><input type="range" id="qmg" min="0" max="8"><span class="mu" id="qmgv"></span></div>
+  <div class="row" style="margin-top:6px"><span class="mu">الكثافة (تفاصيل الشكل)</span><input type="range" id="qmv" min="1" max="14"><span class="mu" id="qmvv"></span></div>
+  <div class="row" style="margin-top:10px"><input type="text" id="qlg" placeholder="رمز في المنتصف (إيموجي أو حرف)" style="flex:1"></div>
+  <div class="row sp" style="margin-top:10px"><span class="mu" id="qsn"></span><button class="btn o s" id="qsx">إزالة الشكل</button></div></div>
+</div>
+
 <div id="md" class="hide"><div class="card"><div class="mu" id="mi" style="margin-bottom:10px"></div><input type="search" id="ms" placeholder="ابحث عن لغة..."><div id="ml"></div></div></div>
 
 <div id="tl" class="hide">
@@ -98,6 +117,9 @@ textarea{min-height:110px;resize:vertical}select{width:auto;flex:1;min-width:0}i
 <script src="lib/qrcode.js"></script>
 <script src="tools.js"></script>
 <script src="catalog.js"></script>
+<script src="lib/jsQR.js"></script>
+<script src="qrstudio.js"></script>
+<script src="qrdata.js"></script>
 <script>
 const $=i=>document.getElementById(i);
 const NAT=()=>!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
@@ -110,7 +132,7 @@ const LG={},EN={};CODES.forEach((c,i)=>{LG[c]=ARN[i];EN[c]=ENN[i]});LG.auto='ا�
 /* tabs */
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
- ['cv','tr','md','tl','hs'].forEach(t=>$(t).classList.toggle('hide',t!==b.dataset.t));
+ ['cv','tr','qr','md','tl','hs'].forEach(t=>$(t).classList.toggle('hide',t!==b.dataset.t));
  if(b.dataset.t==='md')drawM();if(b.dataset.t==='hs')drawH();
 });
 
@@ -405,7 +427,7 @@ function openT(i){
  const [k,...p]=t.f.split(':'),z=t.f.slice(k.length+1);
  if(k==='unit')return unitUI(z,B);
  if(k==='u2')return unitUI(p[0],B,p[1],p[2]);
- if(k==='qr')return qrUI(B);
+ if(k==='qr'){$('tbk').click();document.querySelector('[data-t="qr"]').click();return}
  if(k==='file')return fileUI(z,B);
  if(k==='pair'){SL=p[0];TL=p[1];lbl();$('tbk').click();document.querySelector('[data-t="tr"]').click();return}
  if(k==='cv'){pre=p[1];$('fi').accept='.'+p[0];$('tbk').click();document.querySelector('[data-t="cv"]').click();$('fi').click();return}
@@ -494,5 +516,6 @@ function drawH(){
 }
 $('hc').onclick=()=>{const a=H().filter(x=>hv==='c'?x.k!=='c':hv==='t'?x.k!=='t'||x.fav:x.k!=='t'||!x.fav);LS.s('oc_h',a);drawH()};
 </script>
+<script src="qrui.js"></script>
 </body>
 </html>
