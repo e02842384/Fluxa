@@ -66,7 +66,7 @@ textarea{min-height:110px;resize:vertical}select{width:auto;flex:1;min-width:0}i
   <div class="row" style="margin-top:16px"><button class="btn" id="go" disabled>تحويل</button><span class="mu" id="msg"></span></div>
   <div class="bar hide" id="bar"><b id="bb"></b></div>
  </div>
- <div class="card hide" id="s3"><div class="row sp"><b>✓ تم التحويل</b><button class="btn s hide" id="sa">حفظ الكل</button></div><div id="rl"></div><div class="mu" id="dm" style="margin-top:8px"></div></div>
+ <div class="card hide" id="s3"><div class="row sp"><b>✓ تم التحويل</b><div id="sa" class="hide"></div></div><div id="rl"></div><div class="mu" id="dm" style="margin-top:8px"></div></div>
 </div>
 
 <div id="tr" class="hide">
@@ -76,15 +76,15 @@ textarea{min-height:110px;resize:vertical}select{width:auto;flex:1;min-width:0}i
   <textarea id="tx" dir="auto" placeholder="اكتب النص هنا..." style="margin-top:12px"></textarea>
   <div class="row" style="margin-top:12px"><button class="btn" id="tgo">ترجمة</button><button class="btn o" id="ff">ملف TXT/SRT</button><span class="mu" id="tm"></span></div>
   <div class="out" id="to" dir="auto"></div>
-  <div class="row" style="margin-top:10px"><button class="btn o s" id="cp">نسخ</button><button class="btn o s" id="tts">🔊 نطق</button><button class="btn o s" id="shr">مشاركة</button><button class="btn o s" id="fav">⭐ حفظ</button></div>
-  <input type="file" id="tf" accept=".txt,.srt,.md,.vtt" class="hide">
+  <div class="row" style="margin-top:10px"><button class="btn o s" id="cp">نسخ</button><button class="btn o s" id="tts">🔊 نطق</button><button class="btn o s" id="tdl">⬇ تحميل</button><button class="btn o s" id="shr">↗ مشاركة</button><button class="btn o s" id="fav">⭐ حفظ</button></div>
+  <input type="file" id="tf" accept=".txt,.srt,.md,.vtt" class="hide"><div id="tfa"></div>
  </div>
 </div>
 
 <div id="md" class="hide"><div class="card"><div class="mu" id="mi" style="margin-bottom:10px"></div><input type="search" id="ms" placeholder="ابحث عن لغة..."><div id="ml"></div></div></div>
 
 <div id="tl" class="hide">
- <div class="card" id="tlist"><input type="search" id="tq" placeholder="ابحث في الأدوات..."><div id="tcats" style="display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:4px"></div><div class="mu" id="tcnt" style="margin-top:8px"></div><div class="grid2" id="tgrid"></div></div>
+ <div class="card" id="tlist"><input type="search" id="tq" placeholder="ابحث في الأدوات..."><div id="tcats" style="display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:4px"></div><div class="mu" id="tcnt" style="margin-top:8px"></div><div class="grid2" id="tgrid"></div><button class="btn o s hide" id="tmore" style="margin-top:12px;width:100%">عرض المزيد</button></div>
  <div class="card hide" id="tpan"><div class="row sp"><b id="tpt"></b><button class="btn o s" id="tbk">رجوع</button></div><div id="tbody" style="margin-top:12px"></div></div>
 </div>
 
@@ -97,6 +97,7 @@ textarea{min-height:110px;resize:vertical}select{width:auto;flex:1;min-width:0}i
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/qrcode.js"></script>
 <script src="tools.js"></script>
+<script src="catalog.js"></script>
 <script>
 const $=i=>document.getElementById(i);
 const NAT=()=>!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
@@ -116,19 +117,40 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
 /* ===== helpers: save / history ===== */
 const esc=v=>String(v).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const b64=blob=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(blob)});
-async function saveFiles(list){
+const CH=1572864;let FSP;
+async function dlFiles(list){
  if(NAT()){
-  const {Filesystem,Share}=Capacitor.Plugins,uris=[];let doc=true;
-  for(const o of list){const data=await b64(o.blob);let r;
-   try{r=await Filesystem.writeFile({path:'Fluxa/'+o.name,data,directory:'DOCUMENTS',recursive:true})}
-   catch(e){doc=false;r=await Filesystem.writeFile({path:o.name,data,directory:'CACHE'})}
-   uris.push(r.uri)}
-  try{await Share.share({title:list[0].name,files:uris})}catch(e){}
-  return doc?'تم الحفظ في: Documents/Fluxa':'جاهز للمشاركة';
+  FSP=FSP||Capacitor.registerPlugin('FluxaSave');
+  for(const o of list){
+   await FSP.open({name:o.name,mime:o.blob.type||'application/octet-stream'});
+   let i=0;do{await FSP.write({data:await b64(o.blob.slice(i,i+CH))});i+=CH}while(i<o.blob.size);
+   await FSP.close();
+  }
+  return 'تم الحفظ في: التنزيلات ← Fluxa';
  }
  for(const o of list){const a=document.createElement('a');a.href=URL.createObjectURL(o.blob);a.download=o.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
  return 'تم التنزيل';
 }
+async function shFiles(list){
+ if(NAT()){
+  const {Filesystem,Share}=Capacitor.Plugins,uris=[];
+  for(const o of list){const p='share/'+Date.now()+'_'+o.name;let first=true;
+   for(let i=0;i<o.blob.size||first;i+=CH){const data=await b64(o.blob.slice(i,i+CH));
+    if(first){await Filesystem.writeFile({path:p,data,directory:'CACHE',recursive:true});first=false}else await Filesystem.appendFile({path:p,data,directory:'CACHE'})}
+   uris.push((await Filesystem.getUri({path:p,directory:'CACHE'})).uri)}
+  await Share.share({title:list[0].name,files:uris});return 'تمت المشاركة';
+ }
+ if(navigator.canShare&&navigator.share){const fs=list.map(o=>new File([o.blob],o.name,{type:o.blob.type}));if(navigator.canShare({files:fs})){await navigator.share({files:fs});return 'تمت المشاركة'}}
+ throw new Error('المشاركة غير متاحة هنا، استخدم تحميل');
+}
+function acts(host,get,label){
+ host.innerHTML=`<div class="row" style="margin-top:10px">${label?`<span class="mu">${label}</span>`:''}<button class="btn s" data-a="d">⬇ تحميل</button><button class="btn o s" data-a="s">↗ مشاركة</button></div><div class="mu" data-a="m"></div>`;
+ const m=host.querySelector('[data-a=m]');
+ host.querySelector('[data-a=d]').onclick=async()=>{m.textContent='جاري الحفظ...';try{m.textContent=await dlFiles(await get())}catch(e){m.textContent='تعذر التحميل: '+(e.message||e)}};
+ host.querySelector('[data-a=s]').onclick=async()=>{m.textContent='جاري التجهيز...';try{m.textContent=await shFiles(await get())}catch(e){m.textContent='تعذرت المشاركة: '+(e.message||e)}};
+}
+const txtF=(t,n)=>[{blob:new Blob([t],{type:'text/plain;charset=utf-8'}),name:n}];
+const fnm=n=>(n||'fluxa').replace(/[\\/:*?"<>|\s]+/g,'_')+'.txt';
 const H=()=>LS.g('oc_h',[]);const addH=x=>{const h=H();h.unshift({...x,d:Date.now()});LS.s('oc_h',h.slice(0,150))};
 const mb=n=>(n/1048576).toFixed(2)+' MB';
 
@@ -138,10 +160,11 @@ const IN={image:S('png jpg jpeg webp gif bmp svg ico avif jfif tiff tga ppm pgm 
 const NAMES={image:'صور',video:'فيديو',audio:'صوت',data:'بيانات',doc:'نصوص'};
 const OUT={image:S('png jpg webp bmp gif tiff ico ppm pgm pbm pdf'),video:S('mp4 mkv mov webm avi flv 3gp wmv mpg ogv ts gif'),audio:S('mp3 wav ogg flac aac m4a opus aiff wma ac3 mp2 au mka')};
 const VAUD=S('mp3 wav ogg flac aac m4a opus'),CIN=S('png jpg jpeg webp gif bmp svg ico avif jfif'),COUT=S('png jpg webp');
-let files=[],cat,ext,to,results=[],FF;
+let files=[],cat,ext,to,results=[],FF,pre=null;
 const detect=f=>{const e=(f.name.split('.').pop()||'').toLowerCase();for(const k in IN)if(IN[k].includes(e))return[k,e];const t=f.type;return[t.startsWith('image')?'image':t.startsWith('video')?'video':t.startsWith('audio')?'audio':null,e]};
-const targets=()=>{let t;if(cat==='data')t=ext==='json'?S('csv tsv xml yaml'):ext==='csv'?['json','tsv']:['json','csv'];else if(cat==='doc')t=ext==='md'?['html','txt']:ext==='txt'?['html']:['txt'];else t=OUT[cat];return t.filter(x=>x!==ext&&!(ext==='jpeg'&&x==='jpg'))};
-$('drop').onclick=()=>$('fi').click();
+const targetsFor=(c,e)=>{let t;if(c==='data')t=e==='json'?S('csv tsv xml yaml'):e==='csv'?['json','tsv']:['json','csv'];else if(c==='doc')t=e==='md'?['html','txt']:e==='txt'?['html']:['txt'];else t=OUT[c];return t.filter(x=>x!==e&&!(e==='jpeg'&&x==='jpg'))};
+const targets=()=>targetsFor(cat,ext);
+$('drop').onclick=()=>{$('fi').accept='';$('fi').click()};
 $('fi').onchange=e=>e.target.files.length&&load([...e.target.files]);
 const chip=x=>`<div class="f" data-f="${x}">${x}</div>`;
 function showOpts(){
@@ -160,7 +183,7 @@ function load(list){
  else{
   $('cat').textContent='تم التعرّف: '+NAMES[cat];
   $('fmts').innerHTML=cat==='video'?'<h3>فيديو</h3><div class="grid">'+targets().filter(x=>!VAUD.includes(x)).map(chip).join('')+'</div><h3>استخراج الصوت فقط</h3><div class="grid">'+VAUD.map(chip).join('')+'</div>':'<h3>حوّل إلى:</h3><div class="grid">'+targets().map(chip).join('')+'</div>';
-  document.querySelectorAll('.f').forEach(el=>el.onclick=()=>{document.querySelectorAll('.f').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');to=el.dataset.f;$('go').disabled=false;showOpts()});
+  document.querySelectorAll('.f').forEach(el=>el.onclick=()=>{document.querySelectorAll('.f').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');to=el.dataset.f;$('go').disabled=false;showOpts()});if(pre){const el=[...document.querySelectorAll('.f')].find(x=>x.dataset.f===pre);pre=null;if(el)el.click()}
  }
  $('s1').classList.add('hide');$('s2').classList.remove('hide');$('s3').classList.add('hide');
 }
@@ -200,11 +223,11 @@ $('go').onclick=async()=>{
 };
 function drawR(){
  $('rl').innerHTML=results.map((r,i)=>{const p=Math.round((1-r.blob.size/r.inSize)*100);
-  return `<div class="m"><div style="min-width:0"><div style="word-break:break-all;font-weight:700">${esc(r.name)}</div><div class="mu">${mb(r.blob.size)} ${p>0?`— وفّرت ${p}%`:p<0?`— أكبر بـ ${-p}%`:''}</div></div><button class="btn s" data-i="${i}">حفظ</button></div>`}).join('');
- $('rl').querySelectorAll('[data-i]').forEach(b=>b.onclick=async()=>{$('dm').textContent=await saveFiles([results[+b.dataset.i]]).catch(e=>'تعذر الحفظ: '+e.message)});
- $('sa').classList.toggle('hide',results.length<2);$('dm').textContent='';$('s3').classList.remove('hide');
+  return `<div class="m" style="flex-wrap:wrap"><div style="min-width:0;flex:1"><div style="word-break:break-all;font-weight:700">${esc(r.name)}</div><div class="mu">${mb(r.blob.size)} ${p>0?`— وفّرت ${p}%`:p<0?`— أكبر بـ ${-p}%`:''}</div></div><div data-i="${i}" style="width:100%"></div></div>`}).join('');
+ $('rl').querySelectorAll('[data-i]').forEach(d=>acts(d,()=>[results[+d.dataset.i]]));
+ if(results.length>1){acts($('sa'),()=>results,'الكل:');$('sa').classList.remove('hide')}else $('sa').classList.add('hide');
+ $('dm').textContent='';$('s3').classList.remove('hide');
 }
-$('sa').onclick=async()=>{$('dm').textContent=await saveFiles(results).catch(e=>'تعذر الحفظ: '+e.message)};
 const base=f=>f.name.replace(/\.[^.]+$/,'');
 const mk=(s,n)=>({blob:new Blob([s],{type:'text/plain;charset=utf-8'}),name:n});
 const MIME={mp4:'video/mp4',mkv:'video/x-matroska',mov:'video/quicktime',webm:'video/webm',avi:'video/x-msvideo',gif:'image/gif',mp3:'audio/mpeg',wav:'audio/wav',ogg:'audio/ogg',flac:'audio/flac',png:'image/png',jpg:'image/jpeg',webp:'image/webp',pdf:'application/pdf'};
@@ -308,7 +331,8 @@ $('tgo').onclick=async()=>{
 };
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('to').textContent);$('tm').textContent='تم النسخ'}catch(e){$('tm').textContent='تعذر النسخ'}};
 $('tts').onclick=()=>{const t=$('to').textContent;if(!t||!window.speechSynthesis){$('tm').textContent='النطق غير متاح';return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=TL;speechSynthesis.speak(u)};
-$('shr').onclick=async()=>{const t=$('to').textContent;if(!t)return;if(NAT())try{await Capacitor.Plugins.Share.share({text:t})}catch(e){}else $('cp').click()};
+$('shr').onclick=async()=>{const t=$('to').textContent;if(!t)return;try{if(NAT())await Capacitor.Plugins.Share.share({text:t});else $('tm').textContent=await shFiles(txtF(t,'translation.txt'))}catch(e){$('tm').textContent='تعذرت المشاركة: '+(e.message||e)}};
+$('tdl').onclick=async()=>{const t=$('to').textContent;if(!t)return;try{$('tm').textContent=await dlFiles(txtF(t,'translation_'+TL+'.txt'))}catch(e){$('tm').textContent='تعذر التحميل: '+(e.message||e)}};
 $('fav').onclick=()=>{if(!last)return;const h=H(),i=h.findIndex(x=>x.k==='t'&&x.a===last.a&&x.b===last.b);if(i>=0){h[i].fav=true;LS.s('oc_h',h);$('tm').textContent='أُضيفت للمفضلة'}};
 $('ff').onclick=()=>$('tf').click();
 $('tf').onchange=async e=>{
@@ -322,7 +346,7 @@ $('tf').onchange=async e=>{
    res=(ex==='vtt'?'WEBVTT\n\n':'')+bl.map(b=>b.h+b.r).join('\n\n')+'\n';
   }else res=(await tr(t,SL,TL)).t;
   const o=mk(res,f.name.replace(/\.[^.]+$/,'')+'.'+TL+'.'+ex);
-  $('tm').textContent=await saveFiles([o]);
+  acts($('tfa'),()=>[o]);$('tm').textContent='تمت ترجمة الملف — حمّله أو شاركه من الأزرار';
  }catch(x){$('tm').textContent='فشل: '+(x.message||x)}
  $('tgo').disabled=false;$('tf').value='';
 };
@@ -340,74 +364,117 @@ async function drawM(){
 }
 
 /* ===== TOOLS ===== */
-let tc='الكل';
-const CATS=['الكل',...new Set(T.map(t=>t.c))];
-function drawT(){
- $('tcats').innerHTML=CATS.map(c=>`<button class="chp ${c===tc?'on':''}" data-c="${c}">${c}</button>`).join('');
- $('tcats').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{tc=b.dataset.c;drawT()});
- const q=$('tq').value.trim().toLowerCase(),L=T.map((t,i)=>({t,i})).filter(x=>(tc==='الكل'||x.t.c===tc)&&(!q||x.t.n.toLowerCase().includes(q)||x.t.c.includes(q)));
- $('tcnt').textContent=`${L.length} من ${T.length} أداة`;
- $('tgrid').innerHTML=L.map(x=>`<button class="tb" data-i="${x.i}">${x.t.n}<div class="mu" style="font-weight:400;margin-top:3px">${x.t.c}</div></button>`).join('');
+const nz=x=>String(x).toLowerCase().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
+const STOP=new Set(['to','from','in','into','الي','من','ل','->','>','→','-']);
+const nzq=x=>nz(x).split(/[\s,،/\\|>→-]+/).filter(w=>w&&!STOP.has(w));
+const ALL=[...T,...buildCatalog({CODES,LG,EN,targetsFor,IN,VAUD,nz,UD})];
+ALL.forEach(t=>{if(!t.k)t.k=nz(t.n+' '+t.c)});
+const SEC=[...new Set(ALL.map(t=>t.c))];
+let tc='الكل',tshow=60,tzT;
+function drawT(reset){
+ if(reset)tshow=60;
+ const q=nzq($('tq').value),raw=nz($('tq').value).replace(/\s+/g,' ').trim(),base=ALL.map((t,i)=>({t,i})).filter(x=>q.every(w=>x.t.k.includes(w))),cnt={};
+ if(q.length){base.forEach(x=>{const k=' '+x.t.k.replace(/[()]/g,' ')+' ';let sc=x.t.k.includes(raw)?3:0;q.forEach(w=>{if(k.includes(' '+w+' '))sc+=2;else if(k.includes(' '+w))sc+=1});x.s=sc});base.sort((a,b)=>b.s-a.s||a.i-b.i)}
+ 
+ base.forEach(x=>cnt[x.t.c]=(cnt[x.t.c]||0)+1);if(tc!=='الكل'&&!cnt[tc])tc='الكل';
+ $('tcats').innerHTML=[['الكل',base.length],...SEC.filter(c=>cnt[c]).map(c=>[c,cnt[c]])].map(([c,n])=>`<button class="chp ${c===tc?'on':''}" data-c="${c}">${c} (${n})</button>`).join('');
+ $('tcats').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{tc=b.dataset.c;drawT(true)});
+ const L=tc==='الكل'?base:base.filter(x=>x.t.c===tc);
+ $('tcnt').textContent=`${L.length.toLocaleString('ar-EG')} نتيجة من ${ALL.length.toLocaleString('ar-EG')} أداة`;
+ $('tgrid').innerHTML=L.slice(0,tshow).map(x=>`<button class="tb" data-i="${x.i}">${esc(x.t.n)}<div class="mu" style="font-weight:400;margin-top:3px">${x.t.c}</div></button>`).join('')||'<p class="mu">لا نتائج، جرّب كلمات أخرى</p>';
+ $('tmore').classList.toggle('hide',L.length<=tshow);
  $('tgrid').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>openT(+b.dataset.i));
 }
-$('tq').oninput=drawT;drawT();
-$('tbk').onclick=()=>{$('tpan').classList.add('hide');$('tlist').classList.remove('hide')};
-const cpTxt=async t=>{try{await navigator.clipboard.writeText(t);return 'تم النسخ'}catch(e){return 'تعذر النسخ'}};
+$('tq').oninput=()=>drawT(true);$('tmore').onclick=()=>{tshow+=60;drawT()};drawT(true);
+$('tbk').onclick=()=>{clearInterval(tzT);$('tpan').classList.add('hide');$('tlist').classList.remove('hide')};
+const cpTxt=async x=>{try{await navigator.clipboard.writeText(x);return 'تم النسخ'}catch(e){return 'تعذر النسخ'}};
+const baseTool=(a,b)=>({pa:`الرقم (الأساس ${a})`,ea:(255).toString(a),f:x=>{x=x.trim().toLowerCase();if(!x)throw 0;let r=0n;for(const ch of x){const d=parseInt(ch,36);if(isNaN(d)||d>=a)throw 0;r=r*BigInt(a)+BigInt(d)}return r.toString(b).toUpperCase()}});
+function colInfo(n){const x=document.createElement('canvas').getContext('2d');x.fillStyle='#000';x.fillStyle=n;const h=x.fillStyle.toUpperCase(),[r,g,b]=hexRgb(h);return `${n}\n${h}\nrgb(${r}, ${g}, ${b})\n${T.find(t=>t.n==='HEX → HSL').f(h)}`}
+const LOC=['ar','en','fr','es','de','tr','ru','zh','ja','hi','fa','ur','id','pt','it'];
+function info(k,c){
+ const ty={reg:'region',cur:'currency',lng:'language'}[k],ln=new Intl.DisplayNames('ar',{type:'language'});
+ const L=LOC.map(l=>{try{return `${ln.of(l)}: ${new Intl.DisplayNames(l,{type:ty}).of(c)}`}catch(e){return ''}}).filter(Boolean);let h='';
+ if(k==='reg')h=`${String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt(0)))}  الرمز: ${c}\n`;
+ else if(k==='cur'){const o=new Intl.NumberFormat('en',{style:'currency',currency:c}),sy=o.formatToParts(1).find(p=>p.type==='currency').value;h=`الرمز: ${c}\nالرمز المختصر: ${sy}\nالخانات العشرية: ${o.resolvedOptions().maximumFractionDigits}\nمثال: ${new Intl.NumberFormat('ar-EG',{style:'currency',currency:c}).format(1234.5)}  |  ${o.format(1234.5)}\n`}
+ else h=`الرمز: ${c}\n`;
+ return h+'\nالاسم بلغات مختلفة:\n'+L.join('\n');
+}
 function openT(i){
- const t=T[i];$('tpt').textContent=t.n;$('tlist').classList.add('hide');$('tpan').classList.remove('hide');const B=$('tbody');
+ const t=ALL[i];clearInterval(tzT);$('tpt').textContent=t.n;$('tlist').classList.add('hide');$('tpan').classList.remove('hide');const B=$('tbody');
  if(typeof t.f==='function')return tx(t,B);
- if(t.f.startsWith('unit:'))return unitUI(t.f.slice(5),B);
- if(t.f==='qr')return qrUI(B);
- return fileUI(t.f.slice(5),B);
+ const [k,...p]=t.f.split(':'),z=t.f.slice(k.length+1);
+ if(k==='unit')return unitUI(z,B);
+ if(k==='u2')return unitUI(p[0],B,p[1],p[2]);
+ if(k==='qr')return qrUI(B);
+ if(k==='file')return fileUI(z,B);
+ if(k==='pair'){SL=p[0];TL=p[1];lbl();$('tbk').click();document.querySelector('[data-t="tr"]').click();return}
+ if(k==='cv'){pre=p[1];$('fi').accept='.'+p[0];$('tbk').click();document.querySelector('[data-t="cv"]').click();$('fi').click();return}
+ if(k==='tz')return tzUI(z,B);
+ if(k==='b2')return tx({n:t.n,...baseTool(+p[0],+p[1])},B);
+ if(k==='mt')return tx({n:t.n,pa:false,f:()=>Array.from({length:20},(_,j)=>`${p[0]} × ${j+1} = ${p[0]*(j+1)}`).join('\n')},B);
+ if(k==='col')return tx({n:t.n,pa:false,sw:true,f:()=>colInfo(p[0])},B);
+ return tx({n:t.n,pa:false,f:()=>info(k,p[0])},B);
 }
 function tx(t,B){
- B.innerHTML=(t.pa!==false?`<textarea id="ta" dir="auto" placeholder="${t.pa}"></textarea>`:'')+(t.pb?`<input type="text" id="tb" dir="auto" placeholder="${t.pb}" style="margin-top:8px">`:'')+`<div class="row" style="margin-top:10px"><button class="btn s" id="tr1">${t.pa===false?'توليد':'تنفيذ'}</button>${t.ea!==undefined&&t.pa!==false?'<button class="btn o s" id="tex">مثال</button>':''}</div><div id="tsw" class="hide" style="height:40px;border-radius:12px;margin-top:10px;border:1px solid #333"></div><div class="out" id="tout" dir="auto"></div><div class="row"><button class="btn o s" id="tcp">نسخ</button><button class="btn o s" id="tus">نقل للمدخل</button></div><div class="mu" id="tmm"></div>`;
+ B.innerHTML=(t.pa!==false?`<textarea id="ta" dir="auto" placeholder="${t.pa}"></textarea>`:'')+(t.pb?`<input type="text" id="tb" dir="auto" placeholder="${t.pb}" style="margin-top:8px">`:'')+`<div class="row" style="margin-top:10px"><button class="btn s" id="tr1">${t.pa===false?'عرض':'تنفيذ'}</button>${t.ea!==undefined&&t.pa!==false?'<button class="btn o s" id="tex">مثال</button>':''}</div><div id="tsw" class="hide" style="height:40px;border-radius:12px;margin-top:10px;border:1px solid #333"></div><div class="out" id="tout" dir="auto"></div><div class="row"><button class="btn o s" id="tcp">نسخ</button>${t.pa!==false?'<button class="btn o s" id="tus">نقل للمدخل</button>':''}</div><div id="tact"></div><div class="mu" id="tmm"></div>`;
  const ta=$('ta'),tb=$('tb'),o=$('tout');
- const run=async()=>{try{const r=await t.f(ta?ta.value:'',tb?tb.value:'');o.textContent=r;const m=/#[0-9a-f]{6}/i.exec(r);$('tsw').classList.toggle('hide',!(m&&t.c==='ألوان'));if(m)$('tsw').style.background=m[0]}catch(e){o.textContent='تأكد من صيغة المدخلات — اضغط "مثال" لترى الشكل المطلوب'}};
+ const run=async()=>{try{const r=await t.f(ta?ta.value:'',tb?tb.value:'');o.textContent=r;const m=/#[0-9a-f]{6}/i.exec(r);$('tsw').classList.toggle('hide',!(m&&(t.sw||t.c==='ألوان')));if(m)$('tsw').style.background=m[0]}catch(e){o.textContent='تأكد من صيغة المدخلات، اضغط "مثال" لترى الشكل المطلوب'}};
  $('tr1').onclick=run;if(ta)ta.oninput=run;if(tb)tb.oninput=run;
  if($('tex'))$('tex').onclick=()=>{ta.value=t.ea;if(tb)tb.value=t.eb||'';run()};
  $('tcp').onclick=async()=>{$('tmm').textContent=await cpTxt(o.textContent)};
- $('tus').onclick=()=>{if(ta){ta.value=o.textContent;run()}};
+ if($('tus'))$('tus').onclick=()=>{ta.value=o.textContent;run()};
+ acts($('tact'),()=>txtF(o.textContent,fnm(t.n)));
  if(t.pa===false)run();
 }
-function unitUI(cat,B){
- const U=Object.keys(UN[cat]);
- B.innerHTML=`<div class="row"><input type="number" id="uv" value="1" step="any" style="flex:1;width:auto"><select id="uf">${U.map(u=>`<option>${u}</option>`).join('')}</select></div><div class="out" id="tout"></div>`;
- const run=()=>{const v=parseFloat($('uv').value);if(isNaN(v)){$('tout').textContent='';return}const f=$('uf').value;$('tout').textContent=U.filter(u=>u!==f).map(u=>`${fx(+unitConv(cat,v,f,u).toPrecision(8),8)}  ${u}`).join('\n')};
- $('uv').oninput=run;$('uf').onchange=run;run();
+function tzUI(z,B){
+ B.innerHTML='<div class="out" id="tout" style="font-size:17px;line-height:2"></div><div id="tact"></div>';
+ const up=()=>{const o=$('tout');if(!o||!document.body.contains(o)){clearInterval(tzT);return}
+  const d=new Date(),f=(l,x)=>new Intl.DateTimeFormat(l,{timeZone:z,...x}).format(d);
+  let off='',df='';try{off=new Intl.DateTimeFormat('en',{timeZone:z,timeZoneName:'longOffset'}).formatToParts(d).find(p=>p.type==='timeZoneName').value;const m=/GMT([+-])(\d\d):?(\d\d)?/.exec(off);if(m){const zm=(m[1]==='-'?-1:1)*(+m[2]*60+(+m[3]||0));const diff=zm-(-d.getTimezoneOffset());df=diff===0?'نفس توقيتك':`${diff>0?'+':'-'}${Math.floor(Math.abs(diff)/60)} س ${Math.abs(diff)%60?Math.abs(diff)%60+' د ':''}عن توقيتك`}}catch(e){}
+  o.textContent=`${f('ar-EG',{timeStyle:'medium'})}\n${f('ar-EG',{dateStyle:'full'})}\n${f('en-GB',{timeStyle:'medium'})}\n${off}${df?'  —  '+df:''}`};
+ up();tzT=setInterval(up,1000);
+ acts($('tact'),()=>txtF($('tout').textContent,'time_'+z.replace(/\W+/g,'_')+'.txt'));
+}
+function unitUI(cat,B,f0,t0){
+ const U=Object.keys(UN[cat]),op=u=>`<option value="${u}">${UNM[cat][u]} (${u})</option>`;
+ B.innerHTML=`<div class="row"><input type="number" id="uv" value="1" step="any" style="flex:1;width:auto"><select id="uf">${U.map(op).join('')}</select>${t0?`<span>→</span><select id="ut">${U.map(op).join('')}</select>`:''}</div><div class="out" id="tout"></div><div id="tact"></div>`;
+ $('uf').value=f0||U[0];if(t0)$('ut').value=t0;
+ const run=()=>{const v=parseFloat($('uv').value);if(isNaN(v)){$('tout').textContent='';return}const f=$('uf').value,t=t0?$('ut').value:'',F=n=>fx(+unitConv(cat,v,f,n).toPrecision(10),10);
+  $('tout').textContent=(t?`${fx(v,10)} ${f} = ${F(t)} ${t}\n\n`:'')+U.filter(u=>u!==f).map(u=>`${F(u)}  ${u}  (${UNM[cat][u]})`).join('\n')};
+ $('uv').oninput=run;$('uf').onchange=run;if(t0)$('ut').onchange=run;run();
+ acts($('tact'),()=>txtF($('tout').textContent,'units_'+cat+'.txt'));
 }
 function qrUI(B){
- B.innerHTML='<input type="text" id="qt" dir="auto" placeholder="نص أو رابط"><div class="row" style="margin-top:10px"><button class="btn s" id="qg">إنشاء</button><button class="btn o s hide" id="qs">حفظ PNG</button></div><canvas id="qc" class="hide" style="margin-top:12px;max-width:100%;border-radius:14px"></canvas><div class="mu" id="tmm"></div>';
+ B.innerHTML='<input type="text" id="qt" dir="auto" placeholder="نص أو رابط"><div class="row" style="margin-top:10px"><button class="btn s" id="qg">إنشاء</button></div><canvas id="qc" class="hide" style="margin-top:12px;max-width:100%;border-radius:14px"></canvas><div id="tact"></div><div class="mu" id="tmm"></div>';
  $('qg').onclick=()=>{const t=$('qt').value;if(!t)return;
   try{qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];const q=qrcode(0,'M');q.addData(t);q.make();
    const n=q.getModuleCount(),s=8,m=4,c=$('qc');c.width=c.height=(n+2*m)*s;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';
    for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect((k+m)*s,(r+m)*s,s,s);
-   c.classList.remove('hide');$('qs').classList.remove('hide');
+   c.classList.remove('hide');$('tmm').textContent='';
+   acts($('tact'),async()=>[{blob:await new Promise(r=>c.toBlob(r,'image/png')),name:'qr.png'}]);
   }catch(e){$('tmm').textContent='النص طويل جدًا لرمز QR'}};
- $('qs').onclick=async()=>{const b=await new Promise(r=>$('qc').toBlob(r,'image/png'));$('tmm').textContent=await saveFiles([{blob:b,name:'qr.png'}])};
 }
 function fileUI(k,B){
- B.innerHTML=`<input type="file" id="tfl" ${['info','exif','kb'].includes(k)?'accept="image/*"':''} class="hide"><div class="row"><button class="btn s" id="tpk">اختر ملفًا</button><span class="mu" id="tfn"></span></div>${k==='kb'?'<input type="number" id="tkb" placeholder="الحجم المطلوب بالكيلوبايت" style="margin-top:10px;width:100%">':''}<div class="row" style="margin-top:10px"><button class="btn s" id="tr1" disabled>تنفيذ</button><button class="btn o s hide" id="tcp">نسخ</button></div><div class="out" id="tout" style="word-break:break-all;max-height:260px;overflow:auto"></div><div class="mu" id="tmm"></div>`;
+ B.innerHTML=`<input type="file" id="tfl" ${['info','exif','kb'].includes(k)?'accept="image/*"':''} class="hide"><div class="row"><button class="btn s" id="tpk">اختر ملفًا</button><span class="mu" id="tfn"></span></div>${k==='kb'?'<input type="number" id="tkb" placeholder="الحجم المطلوب بالكيلوبايت" style="margin-top:10px;width:100%">':''}<div class="row" style="margin-top:10px"><button class="btn s" id="tr1" disabled>تنفيذ</button><button class="btn o s hide" id="tcp">نسخ</button></div><div class="out" id="tout" style="word-break:break-all;max-height:260px;overflow:auto"></div><div id="tact"></div><div class="mu" id="tmm"></div>`;
  let full='';const o=$('tout');
  $('tpk').onclick=()=>$('tfl').click();
  $('tfl').onchange=e=>{const f=e.target.files[0];if(f){$('tfn').textContent=f.name;$('tr1').disabled=false}};
  $('tcp').onclick=async()=>{$('tmm').textContent=await cpTxt(full)};
  $('tr1').onclick=async()=>{
-  const f=$('tfl').files[0];if(!f)return;o.textContent='جاري المعالجة...';$('tmm').textContent='';
+  const f=$('tfl').files[0];if(!f)return;o.textContent='جاري المعالجة...';$('tmm').textContent='';$('tact').innerHTML='';
   try{
-   if(k==='hash'){const d=await f.arrayBuffer(),h=async a=>[...new Uint8Array(await crypto.subtle.digest(a,d))].map(b=>b.toString(16).padStart(2,'0')).join('');full=`الحجم: ${mb(f.size)}\nSHA-1: ${await h('SHA-1')}\nSHA-256: ${await h('SHA-256')}\nSHA-512: ${await h('SHA-512')}`;o.textContent=full}
-   else if(k==='b64'){full=await new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result);x.readAsDataURL(f)});o.textContent=full.length>20000?full.slice(0,20000)+'\n... (مقطوع للعرض، زر النسخ ينسخ الكل)':full}
-   else if(k==='info'){const b=await createImageBitmap(f),g=(x,y)=>y?g(y,x%y):x,d=g(b.width,b.height);full=`الأبعاد: ${b.width} × ${b.height}\nالنسبة: ${b.width/d}:${b.height/d}\nالميجابكسل: ${(b.width*b.height/1e6).toFixed(2)}\nالنوع: ${f.type||'-'}\nالحجم: ${mb(f.size)}`;o.textContent=full}
+   if(k==='hash'){const d=await f.arrayBuffer(),h=async a=>[...new Uint8Array(await crypto.subtle.digest(a,d))].map(b=>b.toString(16).padStart(2,'0')).join('');full=`الحجم: ${mb(f.size)}\nSHA-1: ${await h('SHA-1')}\nSHA-256: ${await h('SHA-256')}\nSHA-512: ${await h('SHA-512')}`;o.textContent=full;acts($('tact'),()=>txtF(full,'hash_'+f.name+'.txt'))}
+   else if(k==='b64'){full=await new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result);x.readAsDataURL(f)});o.textContent=full.length>20000?full.slice(0,20000)+'\n... (مقطوع للعرض، التحميل والنسخ يشملان الكل)':full;acts($('tact'),()=>txtF(full,'base64_'+f.name+'.txt'))}
+   else if(k==='info'){const b=await createImageBitmap(f),g=(x,y)=>y?g(y,x%y):x,d=g(b.width,b.height);full=`الأبعاد: ${b.width} × ${b.height}\nالنسبة: ${b.width/d}:${b.height/d}\nالميجابكسل: ${(b.width*b.height/1e6).toFixed(2)}\nالنوع: ${f.type||'-'}\nالحجم: ${mb(f.size)}`;o.textContent=full;acts($('tact'),()=>txtF(full,'info_'+f.name+'.txt'))}
    else{
     const b=await createImageBitmap(f),mime=f.type==='image/png'?'image/png':f.type==='image/webp'?'image/webp':'image/jpeg',ex=mime.split('/')[1].replace('jpeg','jpg');
     const draw=sc=>{const c=document.createElement('canvas');c.width=Math.round(b.width*sc);c.height=Math.round(b.height*sc);const x=c.getContext('2d');if(mime==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(b,0,0,c.width,c.height);return c};
-    const enc=(c,q)=>new Promise(r=>c.toBlob(r,mime,q));let blob,nm=f.name.replace(/\.[^.]+$/,'');
-    if(k==='exif'){blob=await enc(draw(1),.95);nm+='_clean.'+ex}
-    else{const T0=(+$('tkb').value||0)*1024;if(!T0)throw new Error('أدخل الحجم المطلوب');let sc=1,mt=mime==='image/png'?'image/jpeg':mime;
-     const e2=(c,q)=>new Promise(r=>c.toBlob(r,mt,q));
-     for(let i=0;i<8;i++){const c=draw(sc);if(mt==='image/jpeg'){const cx=c.getContext('2d');}let lo=.05,hi=.95,best=await e2(c,lo);if(best.size<=T0){for(let j=0;j<7;j++){const m=(lo+hi)/2,bb=await e2(c,m);if(bb.size<=T0){best=bb;lo=m}else hi=m}blob=best;break}sc*=.8}
+    let blob,nm=f.name.replace(/\.[^.]+$/,'');
+    if(k==='exif'){blob=await new Promise(r=>draw(1).toBlob(r,mime,.95));nm+='_clean.'+ex}
+    else{const T0=(+$('tkb').value||0)*1024;if(!T0)throw new Error('أدخل الحجم المطلوب');let sc=1;const mt=mime==='image/png'?'image/jpeg':mime,e2=(c,q)=>new Promise(r=>c.toBlob(r,mt,q));
+     for(let i=0;i<8;i++){const c=draw(sc);let lo=.05,hi=.95,best=await e2(c,lo);if(best.size<=T0){for(let j=0;j<7;j++){const m=(lo+hi)/2,bb=await e2(c,m);if(bb.size<=T0){best=bb;lo=m}else hi=m}blob=best;break}sc*=.8}
      if(!blob)throw new Error('تعذر الوصول لهذا الحجم');nm+='_'+Math.round(blob.size/1024)+'KB.'+(mt==='image/jpeg'?'jpg':'webp')}
-    full=`تم إنشاء ${nm} — ${mb(blob.size)} (الأصلي ${mb(f.size)})`;o.textContent=full;$('tmm').textContent=await saveFiles([{blob,name:nm}]);
+    full=`تم إنشاء ${nm} — ${mb(blob.size)} (الأصلي ${mb(f.size)})`;o.textContent=full;acts($('tact'),()=>[{blob,name:nm}]);
    }
    $('tcp').classList.toggle('hide',!['hash','b64','info'].includes(k));
   }catch(e){o.textContent='فشل: '+(e.message||e)}

@@ -20,6 +20,8 @@ jobs:
       - run: npm install
       - run: npx cap add android
       - run: npx capacitor-assets generate --android --iconBackgroundColor '#000000' --iconBackgroundColorDark '#000000' --splashBackgroundColor '#000000' --splashBackgroundColorDark '#000000'
+      - run: mkdir -p android/app/src/main/java/com/fluxa/app && cp native/*.java android/app/src/main/java/com/fluxa/app/
+      - run: sed -i 's/minSdkVersion = [0-9]*/minSdkVersion = 29/' android/variables.gradle && grep minSdk android/variables.gradle
       - run: sed -i 's/<application/<application android:largeHeap="true"/' android/app/src/main/AndroidManifest.xml
       - run: npx cap sync android
       - run: chmod +x android/gradlew && cd android && ./gradlew assembleDebug
