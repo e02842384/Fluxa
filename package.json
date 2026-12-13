@@ -1,6 +1,6 @@
 {
   "name": "fluxa",
-  "version": "6.0.0",
+  "version": "7.0.0",
   "private": true,
   "scripts": {
     "postinstall": "node scripts/copy-libs.js"
@@ -16,7 +16,17 @@
     "@ffmpeg/core": "0.12.6",
     "jspdf": "^2.5.2",
     "qrcode-generator": "1.4.4",
-    "jsqr": "1.4.0"
+    "jsqr": "1.4.0",
+    "jszip": "3.10.1",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "3.11.174",
+    "tesseract.js": "5.1.1",
+    "tesseract.js-core": "5.1.1",
+    "@tesseract.js-data/eng": "1.0.0",
+    "@tesseract.js-data/ara": "1.0.0",
+    "jsbarcode": "3.11.6",
+    "adhan": "4.4.3",
+    "mammoth": "1.8.0"
   },
   "devDependencies": {
     "@capacitor/assets": "^3.0.5"

@@ -47,7 +47,7 @@ textarea{min-height:110px;resize:vertical}select{width:auto;flex:1;min-width:0}i
 <body>
 <div class="w">
 <div class="logo row" style="gap:10px"><svg width="30" height="30" viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="230" fill="#fff"/><g fill="#000"><rect x="300" y="250" width="110" height="524" rx="55"/><rect x="300" y="250" width="430" height="110" rx="55"/><rect x="300" y="445" width="340" height="110" rx="55"/><circle cx="710" cy="719" r="55"/></g></svg>Fluxa</div>
-<div class="tabs"><button data-t="cv" class="on">تحويل</button><button data-t="tr">ترجمة</button><button data-t="qr">QR</button><button data-t="md">النماذج</button><button data-t="tl">أدوات</button><button data-t="hs">السجل</button></div>
+<div class="tabs"><button data-t="cv" class="on">تحويل</button><button data-t="tr">ترجمة</button><button data-t="qr">QR</button><button data-t="st">استوديو</button><button data-t="md">النماذج</button><button data-t="tl">أدوات</button><button data-t="hs">السجل</button></div>
 
 <div id="cv">
  <div class="card" id="s1"><div id="drop"><h2>اضغط لاختيار ملف أو أكثر</h2><p>تحويل جماعي، ويعمل بدون إنترنت. يتعرّف على نوع الملف تلقائيًا.</p></div><input type="file" id="fi" class="hide" multiple></div>
@@ -100,6 +100,11 @@ textarea{min-height:110px;resize:vertical}select{width:auto;flex:1;min-width:0}i
   <div class="row sp" style="margin-top:10px"><span class="mu" id="qsn"></span><button class="btn o s" id="qsx">إزالة الشكل</button></div></div>
 </div>
 
+<div id="st" class="hide">
+ <div class="card" id="slist"><div class="mu">أدوات كبيرة، كلها تعمل بدون إنترنت</div><div class="grid2" id="sgrid"></div></div>
+ <div class="card hide" id="span"><div class="row sp"><b id="spt"></b><button class="btn o s" id="sbk">رجوع</button></div><div id="sbody" style="margin-top:12px"></div></div>
+</div>
+
 <div id="md" class="hide"><div class="card"><div class="mu" id="mi" style="margin-bottom:10px"></div><input type="search" id="ms" placeholder="ابحث عن لغة..."><div id="ml"></div></div></div>
 
 <div id="tl" class="hide">
@@ -132,7 +137,7 @@ const LG={},EN={};CODES.forEach((c,i)=>{LG[c]=ARN[i];EN[c]=ENN[i]});LG.auto='ا�
 /* tabs */
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
- ['cv','tr','qr','md','tl','hs'].forEach(t=>$(t).classList.toggle('hide',t!==b.dataset.t));
+ ['cv','tr','qr','st','md','tl','hs'].forEach(t=>$(t).classList.toggle('hide',t!==b.dataset.t));
  if(b.dataset.t==='md')drawM();if(b.dataset.t==='hs')drawH();
 });
 
@@ -140,9 +145,10 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
 const esc=v=>String(v).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const b64=blob=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(blob)});
 const CH=1572864;let FSP;
+function fsPlugin(){const C=window.Capacitor;if(C&&C.Plugins&&C.Plugins.FluxaSave)return C.Plugins.FluxaSave;if(C&&C.nativePromise)return{open:o=>C.nativePromise('FluxaSave','open',o),write:o=>C.nativePromise('FluxaSave','write',o),close:o=>C.nativePromise('FluxaSave','close',o||{})};if(C&&C.registerPlugin)return C.registerPlugin('FluxaSave');throw new Error('إضافة الحفظ غير متاحة في هذا الإصدار')}
 async function dlFiles(list){
  if(NAT()){
-  FSP=FSP||Capacitor.registerPlugin('FluxaSave');
+  FSP=FSP||fsPlugin();
   for(const o of list){
    await FSP.open({name:o.name,mime:o.blob.type||'application/octet-stream'});
    let i=0;do{await FSP.write({data:await b64(o.blob.slice(i,i+CH))});i+=CH}while(i<o.blob.size);
@@ -215,7 +221,7 @@ const prog=p=>{$('bar').classList.remove('hide');$('bb').style.width=p+'%'};
 async function ffm(){
  if(FF)return FF;if(!window.FFmpegWASM)throw new Error('المحرك غير موجود');
  $('msg').textContent='جاري تشغيل المحرك...';
- const f=new FFmpegWASM.FFmpeg();f.on('progress',({progress})=>{if(progress>=0&&progress<=1)prog(Math.max(5,Math.round(progress*100)))});
+ const f=new FFmpegWASM.FFmpeg();f.on('progress',({progress})=>{if(progress>=0&&progress<=1)(window.__pg||prog)(Math.max(5,Math.round(progress*100)))});
  const B=new URL('lib/',location.href).href;await f.load({coreURL:B+'ffmpeg-core.js',wasmURL:B+'ffmpeg-core.wasm'});return FF=f;
 }
 async function runFF(f,inName,args,outName,data,pre=[]){
@@ -427,6 +433,7 @@ function openT(i){
  const [k,...p]=t.f.split(':'),z=t.f.slice(k.length+1);
  if(k==='unit')return unitUI(z,B);
  if(k==='u2')return unitUI(p[0],B,p[1],p[2]);
+ if(k==='st'){$('tbk').click();document.querySelector('[data-t="st"]').click();stOpen(z);return}
  if(k==='qr'){$('tbk').click();document.querySelector('[data-t="qr"]').click();return}
  if(k==='file')return fileUI(z,B);
  if(k==='pair'){SL=p[0];TL=p[1];lbl();$('tbk').click();document.querySelector('[data-t="tr"]').click();return}
@@ -517,5 +524,6 @@ function drawH(){
 $('hc').onclick=()=>{const a=H().filter(x=>hv==='c'?x.k!=='c':hv==='t'?x.k!=='t'||x.fav:x.k!=='t'||!x.fav);LS.s('oc_h',a);drawH()};
 </script>
 <script src="qrui.js"></script>
+<script src="studio.js"></script>
 </body>
 </html>
