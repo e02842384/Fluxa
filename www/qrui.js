@@ -27,7 +27,7 @@ function qDo(){
  $('qm').textContent=w.join('\n');$('qi').textContent=`${qBuild.n}×${qBuild.n} — إصدار ${qBuild.v}`;
 }
 function qCanvas(px){const c=document.createElement('canvas');c.width=c.height=px;QRS.draw(c.getContext('2d'),qBuild,qO,px);return c}
-const qName=e=>'qr_'+Date.now()+'.'+e;
+const qName=e=>{const n=($('qnm').value||'').trim().replace(/[\\/:*?"<>|]+/g,'_').replace(/\.(png|svg)$/i,'');return(n||'qr_'+Date.now())+'.'+e};
 async function qFiles(kind){
  if(!qBuild)throw new Error('اكتب المحتوى أولًا');
  if(kind==='svg')return[{blob:new Blob([QRS.svg(qBuild,qO,QS.size)],{type:'image/svg+xml'}),name:qName('svg')}];

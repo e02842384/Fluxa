@@ -108,7 +108,6 @@ add('تاريخ ووقت','الفرق بين تاريخين',(a,b)=>{const x=new
 add('تاريخ ووقت','حاسبة العمر',a=>{const b=new Date(a.trim());if(isNaN(b))throw 0;const n=new Date();let y=n.getFullYear()-b.getFullYear(),m=n.getMonth()-b.getMonth(),d=n.getDate()-b.getDate();if(d<0){m--;d+=new Date(n.getFullYear(),n.getMonth(),0).getDate()}if(m<0){y--;m+=12}return `${y} سنة و ${m} شهر و ${d} يوم\nإجمالي الأيام: ${Math.floor((n-b)/864e5)}`},'تاريخ الميلاد (YYYY-MM-DD)',0,'1995-05-20');
 add('تاريخ ووقت','إضافة أيام لتاريخ',(a,b)=>{const d=new Date(a.trim());if(isNaN(d))throw 0;d.setDate(d.getDate()+num(b));return d.toISOString().slice(0,10)+'\n'+d.toLocaleDateString('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric'})},'التاريخ','عدد الأيام (يقبل سالب)','2026-01-01','45');
 add('تاريخ ووقت','معرفة اليوم من التاريخ',a=>{const d=new Date(a.trim());if(isNaN(d))throw 0;return d.toLocaleDateString('ar-EG',{weekday:'long'})},'YYYY-MM-DD',0,'2026-12-12');
-add('تاريخ ووقت','التاريخ الهجري',a=>{const d=a.trim()?new Date(a.trim()):new Date();if(isNaN(d))throw 0;return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{dateStyle:'full'}).format(d)},'التاريخ الميلادي (فارغ = اليوم)',0,'');
 /* ألوان */
 add('ألوان','HEX → RGB',a=>{const c=hexRgb(a);return `rgb(${c.join(', ')})\n${rgbHex(...c)}`},'#FF8800',0,'#FF8800');
 add('ألوان','RGB → HEX',a=>{const n=parts(a);if(n.length<3)throw 0;return rgbHex(...n)},'255 136 0',0,'255 136 0');
@@ -123,7 +122,6 @@ add('مالية وصحة','ضريبة القيمة المضافة',(a,b)=>{const
 add('مالية وصحة','حاسبة الخصم',(a,b)=>{const x=num(a),d=num(b);return `بعد الخصم: ${fx(x*(1-d/100))}\nالتوفير: ${fx(x*d/100)}`},'السعر','الخصم%','800','25');
 add('مالية وصحة','الفائدة المركبة',(a,b)=>{const P=num(a),[r,y,n=12]=parts(b),A=P*(1+r/100/n)**(n*y);return `القيمة النهائية: ${fx(A)}\nالأرباح: ${fx(A-P)}`},'المبلغ','الفائدة% ثم السنوات ثم مرات التركيب سنويًا','10000','8 5 12');
 add('مالية وصحة','مؤشر كتلة الجسم BMI',(a,b)=>{const w=num(a),h=num(b)/100,v=w/(h*h);return `BMI = ${v.toFixed(1)}\n${v<18.5?'نحافة':v<25?'وزن طبيعي':v<30?'وزن زائد':'سمنة'}`},'الوزن (كجم)','الطول (سم)','70','175');
-add('مالية وصحة','حاسبة الزكاة',a=>{const x=num(a);return `الزكاة (2.5%): ${fx(x*.025)}\nالباقي: ${fx(x*.975)}\nتنبيه: تجب إذا بلغ المال النصاب ومرّ عليه الحول.`},'المبلغ',0,'50000');
 add('مالية وصحة','السعرات اليومية (BMR)',(a,b)=>{const w=num(a),p=b.trim().split(/\s+/),h=num(p[0]),age=num(p[1]),f=/^(f|أ)/i.test(p[2]||''),r=10*w+6.25*h-5*age+(f?-161:5);return `السعرات الأساسية: ${Math.round(r)}\nنشاط خفيف: ${Math.round(r*1.375)}\nنشاط متوسط: ${Math.round(r*1.55)}\nنشاط عالٍ: ${Math.round(r*1.725)}`},'الوزن (كجم)','الطول العمر الجنس (m أو f)','70','175 30 m');
 add('مالية وصحة','احتياج الماء اليومي',a=>`${fx(num(a)*35/1000,1)} لتر يوميًا (تقريبي)`,'الوزن (كجم)',0,'70');
 /* مولدات */

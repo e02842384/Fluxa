@@ -76,7 +76,7 @@ textarea{min-height:110px;resize:vertical}select{width:auto;flex:1;min-width:0}i
   <textarea id="tx" dir="auto" placeholder="اكتب النص هنا..." style="margin-top:12px"></textarea>
   <div class="row" style="margin-top:12px"><button class="btn" id="tgo">ترجمة</button><button class="btn o" id="ff">ملف TXT/SRT</button><span class="mu" id="tm"></span></div>
   <div class="out" id="to" dir="auto"></div>
-  <div class="row" style="margin-top:10px"><button class="btn o s" id="cp">نسخ</button><button class="btn o s" id="tts">🔊 نطق</button><button class="btn o s" id="tdl">⬇ تحميل</button><button class="btn o s" id="shr">↗ مشاركة</button><button class="btn o s" id="fav">⭐ حفظ</button></div>
+  <div class="row" style="margin-top:10px"><button class="btn o s" id="cp">نسخ</button><button class="btn o s" id="tts">🔊 نطق</button><input type="text" id="tnm" dir="auto" placeholder="اسم الملف (اختياري)" style="width:140px;padding:8px 12px;border-radius:12px;font-size:13px"><button class="btn o s" id="tdl">⬇ تحميل</button><button class="btn o s" id="shr">↗ مشاركة</button><button class="btn o s" id="fav">⭐ حفظ</button></div>
   <input type="file" id="tf" accept=".txt,.srt,.md,.vtt" class="hide"><div id="tfa"></div>
  </div>
 </div>
@@ -86,7 +86,7 @@ textarea{min-height:110px;resize:vertical}select{width:auto;flex:1;min-width:0}i
  <div class="card"><div class="row sp"><b>المعاينة</b><span class="mu" id="qi"></span></div>
   <div style="text-align:center;margin-top:10px"><canvas id="qcv" width="512" height="512" style="width:100%;max-width:420px;border-radius:16px"></canvas></div>
   <div class="mu" id="qm" style="margin-top:8px;white-space:pre-line"></div>
-  <div class="row" style="margin-top:10px"><button class="btn s" id="qd1">⬇ PNG</button><button class="btn s" id="qd2">⬇ SVG</button><button class="btn o s" id="qsh">↗ مشاركة</button><button class="btn o s" id="qck">فحص المسح</button></div><div class="mu" id="qs2" style="margin-top:6px"></div></div>
+  <div class="row" style="margin-top:10px"><button class="btn s" id="qd1">⬇ PNG</button><button class="btn s" id="qd2">⬇ SVG</button><button class="btn o s" id="qsh">↗ مشاركة</button><button class="btn o s" id="qck">فحص المسح</button></div><input type="text" id="qnm" dir="auto" placeholder="اسم الملف (اختياري)" style="margin-top:8px"><div class="mu" id="qs2" style="margin-top:6px"></div></div>
  <div class="card"><b>القوالب <span class="mu" id="qtc"></span></b><input type="search" id="qtq" placeholder="ابحث: قطة، أسد، أزرق، heart ..." style="margin-top:10px"><div id="qtc2" style="display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:4px"></div><div class="grid2" id="qtg" style="grid-template-columns:repeat(auto-fill,minmax(96px,1fr))"></div><button class="btn o s hide" id="qmore" style="margin-top:12px;width:100%">عرض المزيد</button></div>
  <div class="card"><b>تخصيص</b>
   <div class="row" style="margin-top:12px"><label class="row"><span class="mu">اللون</span><input type="color" id="qc1"></label><label class="row"><input type="checkbox" id="qg2"><span>تدرج</span><input type="color" id="qc2"></label></div>
@@ -101,7 +101,7 @@ textarea{min-height:110px;resize:vertical}select{width:auto;flex:1;min-width:0}i
 </div>
 
 <div id="st" class="hide">
- <div class="card" id="slist"><div class="mu">أدوات كبيرة، كلها تعمل بدون إنترنت</div><div class="grid2" id="sgrid"></div></div>
+ <div class="card" id="slist"><input type="search" id="ssq" placeholder="ابحث في أدوات الاستوديو (pdf، zip، csv، فاتورة...)"><div id="sch" style="display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:4px"></div><div class="mu" id="scn" style="margin-top:8px"></div><div class="grid2" id="sgrid" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr))"></div><button class="btn o s hide" id="smore" style="margin-top:12px;width:100%">عرض المزيد</button></div>
  <div class="card hide" id="span"><div class="row sp"><b id="spt"></b><button class="btn o s" id="sbk">رجوع</button></div><div id="sbody" style="margin-top:12px"></div></div>
 </div>
 
@@ -171,11 +171,12 @@ async function shFiles(list){
  if(navigator.canShare&&navigator.share){const fs=list.map(o=>new File([o.blob],o.name,{type:o.blob.type}));if(navigator.canShare({files:fs})){await navigator.share({files:fs});return 'تمت المشاركة'}}
  throw new Error('المشاركة غير متاحة هنا، استخدم تحميل');
 }
+const fxName=(list,nm)=>{nm=(nm||'').trim().replace(/[\\/:*?"<>|]+/g,'_');if(!nm)return list;return list.map((o,i)=>{const e=(o.name.match(/\.[A-Za-z0-9]{1,6}$/)||[''])[0];let b=nm;if(e&&b.toLowerCase().endsWith(e.toLowerCase()))b=b.slice(0,-e.length);return{...o,name:b+(list.length>1?'_'+(i+1):'')+e}})};
 function acts(host,get,label){
- host.innerHTML=`<div class="row" style="margin-top:10px">${label?`<span class="mu">${label}</span>`:''}<button class="btn s" data-a="d">⬇ تحميل</button><button class="btn o s" data-a="s">↗ مشاركة</button></div><div class="mu" data-a="m"></div>`;
- const m=host.querySelector('[data-a=m]');
- host.querySelector('[data-a=d]').onclick=async()=>{m.textContent='جاري الحفظ...';try{m.textContent=await dlFiles(await get())}catch(e){m.textContent='تعذر التحميل: '+(e.message||e)}};
- host.querySelector('[data-a=s]').onclick=async()=>{m.textContent='جاري التجهيز...';try{m.textContent=await shFiles(await get())}catch(e){m.textContent='تعذرت المشاركة: '+(e.message||e)}};
+ host.innerHTML=`<div class="row" style="margin-top:10px">${label?`<span class="mu">${label}</span>`:''}<input type="text" data-a="n" dir="auto" placeholder="اسم الملف الناتج (اختياري)، مثال: ابراهيم" style="flex:1;min-width:150px;padding:10px 12px;border-radius:12px;font-size:14px"></div><div class="row" style="margin-top:8px"><button class="btn s" data-a="d">⬇ تحميل</button><button class="btn o s" data-a="s">↗ مشاركة</button></div><div class="mu" data-a="m"></div>`;
+ const m=host.querySelector('[data-a=m]'),nm=host.querySelector('[data-a=n]'),L=async()=>fxName(await get(),nm.value);
+ host.querySelector('[data-a=d]').onclick=async()=>{m.textContent='جاري الحفظ...';try{m.textContent=await dlFiles(await L())}catch(e){m.textContent='تعذر التحميل: '+(e.message||e)}};
+ host.querySelector('[data-a=s]').onclick=async()=>{m.textContent='جاري التجهيز...';try{m.textContent=await shFiles(await L())}catch(e){m.textContent='تعذرت المشاركة: '+(e.message||e)}};
 }
 const txtF=(t,n)=>[{blob:new Blob([t],{type:'text/plain;charset=utf-8'}),name:n}];
 const fnm=n=>(n||'fluxa').replace(/[\\/:*?"<>|\s]+/g,'_')+'.txt';
@@ -359,8 +360,8 @@ $('tgo').onclick=async()=>{
 };
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('to').textContent);$('tm').textContent='تم النسخ'}catch(e){$('tm').textContent='تعذر النسخ'}};
 $('tts').onclick=()=>{const t=$('to').textContent;if(!t||!window.speechSynthesis){$('tm').textContent='النطق غير متاح';return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=TL;speechSynthesis.speak(u)};
-$('shr').onclick=async()=>{const t=$('to').textContent;if(!t)return;try{if(NAT())await Capacitor.Plugins.Share.share({text:t});else $('tm').textContent=await shFiles(txtF(t,'translation.txt'))}catch(e){$('tm').textContent='تعذرت المشاركة: '+(e.message||e)}};
-$('tdl').onclick=async()=>{const t=$('to').textContent;if(!t)return;try{$('tm').textContent=await dlFiles(txtF(t,'translation_'+TL+'.txt'))}catch(e){$('tm').textContent='تعذر التحميل: '+(e.message||e)}};
+$('shr').onclick=async()=>{const t=$('to').textContent;if(!t)return;try{if(NAT())await Capacitor.Plugins.Share.share({text:t});else $('tm').textContent=await shFiles(fxName(txtF(t,'translation.txt'),$('tnm').value))}catch(e){$('tm').textContent='تعذرت المشاركة: '+(e.message||e)}};
+$('tdl').onclick=async()=>{const t=$('to').textContent;if(!t)return;try{$('tm').textContent=await dlFiles(fxName(txtF(t,'translation_'+TL+'.txt'),$('tnm').value))}catch(e){$('tm').textContent='تعذر التحميل: '+(e.message||e)}};
 $('fav').onclick=()=>{if(!last)return;const h=H(),i=h.findIndex(x=>x.k==='t'&&x.a===last.a&&x.b===last.b);if(i>=0){h[i].fav=true;LS.s('oc_h',h);$('tm').textContent='أُضيفت للمفضلة'}};
 $('ff').onclick=()=>$('tf').click();
 $('tf').onchange=async e=>{
@@ -525,5 +526,9 @@ $('hc').onclick=()=>{const a=H().filter(x=>hv==='c'?x.k!=='c':hv==='t'?x.k!=='t'
 </script>
 <script src="qrui.js"></script>
 <script src="studio.js"></script>
+<script src="studio2a.js"></script>
+<script src="studio2b.js"></script>
+<script src="studio2c.js"></script>
+<script src="studio3.js"></script>
 </body>
 </html>
