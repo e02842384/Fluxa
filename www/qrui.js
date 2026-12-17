@@ -30,8 +30,9 @@ function qCanvas(px){const c=document.createElement('canvas');c.width=c.height=p
 const qName=e=>{const n=($('qnm').value||'').trim().replace(/[\\/:*?"<>|]+/g,'_').replace(/\.(png|svg)$/i,'');return(n||'qr_'+Date.now())+'.'+e};
 async function qFiles(kind){
  if(!qBuild)throw new Error('اكتب المحتوى أولًا');
- if(kind==='svg')return[{blob:new Blob([QRS.svg(qBuild,qO,QS.size)],{type:'image/svg+xml'}),name:qName('svg')}];
- return[{blob:await new Promise(r=>qCanvas(QS.size).toBlob(r,'image/png')),name:qName('png')}];
+ const f=kind==='svg'?[{blob:new Blob([QRS.svg(qBuild,qO,QS.size)],{type:'image/svg+xml'}),name:qName('svg')}]:[{blob:await new Promise(r=>qCanvas(QS.size).toBlob(r,'image/png')),name:qName('png')}];
+ hxLog({tool:'مولّد QR',inputs:[qPay.slice(0,80)],files:f});
+ return f;
 }
 function qAct(id,fn,busy){$(id).onclick=async()=>{$('qs2').textContent=busy;try{$('qs2').textContent=await fn()}catch(e){$('qs2').textContent='تعذّر: '+(e.message||e)}}}
 qAct('qd1',async()=>dlFiles(await qFiles('png')),'جاري الحفظ...');

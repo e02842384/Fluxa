@@ -1,6 +1,6 @@
 {
   "name": "fluxa",
-  "version": "8.0.0",
+  "version": "9.0.0",
   "private": true,
   "scripts": {
     "postinstall": "node scripts/copy-libs.js"
@@ -20,8 +20,7 @@
     "jszip": "3.10.1",
     "pdf-lib": "1.17.1",
     "pdfjs-dist": "3.11.174",
-    "jsbarcode": "3.11.6",
-    "js-beautify": "1.15.1"
+    "jsbarcode": "3.11.6"
   },
   "devDependencies": {
     "@capacitor/assets": "^3.0.5"

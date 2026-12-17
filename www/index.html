@@ -112,7 +112,7 @@ textarea{min-height:110px;resize:vertical}select{width:auto;flex:1;min-width:0}i
  <div class="card hide" id="tpan"><div class="row sp"><b id="tpt"></b><button class="btn o s" id="tbk">رجوع</button></div><div id="tbody" style="margin-top:12px"></div></div>
 </div>
 
-<div id="hs" class="hide"><div class="card"><div class="seg" id="hseg"><button data-h="c" class="on">تحويلات</button><button data-h="t">ترجمات</button><button data-h="f">⭐ المفضلة</button></div><div id="hl"></div><button class="btn o s" id="hc" style="margin-top:12px">مسح السجل</button></div></div>
+<div id="hs" class="hide"><div class="card"><div class="row sp"><b>السجل</b><span class="mu" id="hu"></span></div><div class="mu" style="margin-top:6px">كل عملية تنفذها تُحفظ هنا مع ملفاتها لتحميلها أو مشاركتها لاحقًا.</div><input type="search" id="hq" placeholder="ابحث في السجل..." style="margin-top:10px"><div class="seg" id="hseg" style="margin-top:10px"><button data-h="a" class="on">الكل</button><button data-h="o">العمليات</button><button data-h="t">ترجمات</button><button data-h="f">⭐ المفضلة</button></div><div id="hl"></div><button class="btn o s" id="hc" style="margin-top:12px">مسح كل السجل</button></div></div>
 </div>
 
 <div class="sheet hide" id="pk"><div class="sh"><input type="search" id="pq" placeholder="ابحث عن لغة بالعربي أو الإنجليزي..."><div id="pl"></div></div></div>
@@ -220,10 +220,14 @@ $('rs').onclick=()=>{$('s1').classList.remove('hide');$('s2').classList.add('hid
 $('q').oninput=e=>$('qv').textContent=e.target.value+'%';
 const prog=p=>{$('bar').classList.remove('hide');$('bb').style.width=p+'%'};
 async function ffm(){
- if(FF)return FF;if(!window.FFmpegWASM)throw new Error('المحرك غير موجود');
- $('msg').textContent='جاري تشغيل المحرك...';
- const f=new FFmpegWASM.FFmpeg();f.on('progress',({progress})=>{if(progress>=0&&progress<=1)(window.__pg||prog)(Math.max(5,Math.round(progress*100)))});
- const B=new URL('lib/',location.href).href;await f.load({coreURL:B+'ffmpeg-core.js',wasmURL:B+'ffmpeg-core.wasm'});return FF=f;
+ if(FF)return FF;
+ if(!window.FFmpegWASM)throw new Error('المحرك غير موجود');
+ FF=makeFFW(async()=>{
+  $('msg').textContent='جاري تشغيل المحرك...';
+  const f=new FFmpegWASM.FFmpeg();f.on('progress',({progress})=>{if(progress>=0&&progress<=1){if(window.__ffp)window.__ffp(progress);else(window.__pg||prog)(Math.max(5,Math.round(progress*100)))}});
+  const B=new URL('lib/',location.href).href;await f.load({coreURL:B+'ffmpeg-core.js',wasmURL:B+'ffmpeg-core.wasm'});return f;
+ },25);
+ return FF;
 }
 async function runFF(f,inName,args,outName,data,pre=[]){
  const m=await ffm();await m.writeFile(inName,data||new Uint8Array(await f.arrayBuffer()));
@@ -245,7 +249,7 @@ $('go').onclick=async()=>{
    const r=await conv(files[i],detect(files[i])[1]);r.inSize=files[i].size;results.push(r);
   }
   prog(100);$('msg').textContent='';
-  results.forEach(r=>addH({k:'c',n:r.name,s:r.blob.size}));
+  hxLog({tool:'تحويل ملفات',inputs:files.map(f=>f.name),files:results.map(r=>({blob:r.blob,name:r.name}))});
   drawR();
  }catch(e){$('msg').textContent='فشل: '+(e.message||e)}
  $('go').disabled=false;
@@ -511,24 +515,13 @@ function fileUI(k,B){
  };
 }
 
-/* ===== HISTORY ===== */
-let hv='c';
-document.querySelectorAll('#hseg button').forEach(b=>b.onclick=()=>{hv=b.dataset.h;document.querySelectorAll('#hseg button').forEach(x=>x.classList.toggle('on',x===b));drawH()});
-function drawH(){
- const h=H().map((x,i)=>({...x,i})).filter(x=>hv==='c'?x.k==='c':hv==='t'?x.k==='t':x.k==='t'&&x.fav);
- $('hl').innerHTML=h.map(x=>x.k==='c'?`<div class="m"><div style="min-width:0"><div style="word-break:break-all;font-weight:700">${esc(x.n)}</div><div class="mu">${mb(x.s)} — ${new Date(x.d).toLocaleString('ar-EG')}</div></div></div>`
-  :`<div class="m" style="align-items:flex-start;flex-direction:column"><div class="mu">${LG[x.s]||x.s} ← ${LG[x.t]||x.t}</div><div dir="auto">${esc(x.a)}</div><div dir="auto" style="font-weight:700">${esc(x.b)}</div><div class="row"><button class="btn o s" data-f="${x.i}">${x.fav?'إزالة ⭐':'⭐'}</button><button class="btn o s" data-r="${x.i}">استخدام</button><button class="btn o s" data-x="${x.i}">حذف</button></div></div>`).join('')||'<p class="mu">لا يوجد شيء هنا بعد</p>';
- $('hl').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const a=H();a[+b.dataset.f].fav=!a[+b.dataset.f].fav;LS.s('oc_h',a);drawH()});
- $('hl').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const a=H();a.splice(+b.dataset.x,1);LS.s('oc_h',a);drawH()});
- $('hl').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const x=H()[+b.dataset.r];$('tx').value=x.a;$('to').textContent=x.b;$('tm').textContent='';document.querySelector('[data-t="tr"]').click()});
-}
-$('hc').onclick=()=>{const a=H().filter(x=>hv==='c'?x.k!=='c':hv==='t'?x.k!=='t'||x.fav:x.k!=='t'||!x.fav);LS.s('oc_h',a);drawH()};
 </script>
 <script src="qrui.js"></script>
+<script src="history.js"></script>
 <script src="studio.js"></script>
-<script src="studio2a.js"></script>
-<script src="studio2b.js"></script>
-<script src="studio2c.js"></script>
-<script src="studio3.js"></script>
+<script src="pro-core.js"></script>
+<script src="pro-media.js"></script>
+<script src="pro-docs.js"></script>
+<script src="pro-init.js"></script>
 </body>
 </html>
